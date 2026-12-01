@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Blog | McCollins Media",
   description: "Latest digital marketing insights, strategies, SEO tips and social media trends from McCollins Media.",
   alternates: {
-    canonical: "https://www.mccollinsmedia.com/blog",
+    canonical: "https://mccollinsmedia.com/blog",
   },
   robots: {
     index: true,

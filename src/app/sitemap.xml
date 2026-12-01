@@ -3,96 +3,96 @@
 
   <!-- Core pages -->
   <url>
-    <loc>https://www.mccollinsmedia.com/</loc>
+    <loc>https://mccollinsmedia.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/about</loc>
+    <loc>https://mccollinsmedia.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/services</loc>
+    <loc>https://mccollinsmedia.com/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/works</loc>
+    <loc>https://mccollinsmedia.com/works</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/industry</loc>
+    <loc>https://mccollinsmedia.com/industry</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/blog</loc>
+    <loc>https://mccollinsmedia.com/blog</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/contact</loc>
+    <loc>https://mccollinsmedia.com/contact</loc>
     <changefreq>yearly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Service pages -->
   <url>
-    <loc>https://www.mccollinsmedia.com/services/brand-development</loc>
+    <loc>https://mccollinsmedia.com/services/brand-development</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/services/web-development</loc>
+    <loc>https://mccollinsmedia.com/services/web-development</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/services/performance-marketing</loc>
+    <loc>https://mccollinsmedia.com/services/performance-marketing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/services/seo</loc>
+    <loc>https://mccollinsmedia.com/services/seo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/services/marketing-automation</loc>
+    <loc>https://mccollinsmedia.com/services/marketing-automation</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/services/content-production</loc>
+    <loc>https://mccollinsmedia.com/services/content-production</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/services/social-media-marketing</loc>
+    <loc>https://mccollinsmedia.com/services/social-media-marketing</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/services/google-ads</loc>
+    <loc>https://mccollinsmedia.com/services/google-ads</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <!-- Legal pages -->
   <url>
-    <loc>https://www.mccollinsmedia.com/privacy-policy</loc>
+    <loc>https://mccollinsmedia.com/privacy-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/cookies-policy</loc>
+    <loc>https://mccollinsmedia.com/cookies-policy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://www.mccollinsmedia.com/terms-conditions</loc>
+    <loc>https://mccollinsmedia.com/terms-conditions</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>

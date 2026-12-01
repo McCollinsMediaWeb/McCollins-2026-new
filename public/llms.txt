@@ -6,24 +6,24 @@ McCollins Media works across industries including real estate, luxury, food & be
 
 ## Main pages
 
-- [Home](https://www.mccollinsmedia.com/): Agency overview, core services and highlighted work
-- [About](https://www.mccollinsmedia.com/about): Who McCollins Media is and how the agency works
-- [Services](https://www.mccollinsmedia.com/services): Full list of digital marketing services
-- [Work](https://www.mccollinsmedia.com/works): Case studies and client projects
-- [Expertise](https://www.mccollinsmedia.com/industry): Industries the agency specializes in
-- [Blog](https://www.mccollinsmedia.com/blog): Articles and insights on digital marketing
-- [Contact](https://www.mccollinsmedia.com/contact): Book a strategy call or get in touch
+- [Home](https://mccollinsmedia.com/): Agency overview, core services and highlighted work
+- [About](https://mccollinsmedia.com/about): Who McCollins Media is and how the agency works
+- [Services](https://mccollinsmedia.com/services): Full list of digital marketing services
+- [Work](https://mccollinsmedia.com/works): Case studies and client projects
+- [Expertise](https://mccollinsmedia.com/industry): Industries the agency specializes in
+- [Blog](https://mccollinsmedia.com/blog): Articles and insights on digital marketing
+- [Contact](https://mccollinsmedia.com/contact): Book a strategy call or get in touch
 
 ## Services
 
-- [Brand Development](https://www.mccollinsmedia.com/services/brand-development): Cohesive brand identities for global audiences
-- [Web Development](https://www.mccollinsmedia.com/services/web-development): High-performance, responsive, conversion-focused websites
-- [Performance Marketing](https://www.mccollinsmedia.com/services/performance-marketing): Data-driven, cross-border campaigns focused on ROI
-- [SEO](https://www.mccollinsmedia.com/services/seo): Search engine optimization
-- [Marketing Automation](https://www.mccollinsmedia.com/services/marketing-automation): Automation for sustainable, consistent growth
-- [Content Production](https://www.mccollinsmedia.com/services/content-production): Cinematic, strategy-led content
-- [Social Media Marketing](https://www.mccollinsmedia.com/services/social-media-marketing): Community building and engagement through social content
-- [Google Ads](https://www.mccollinsmedia.com/services/google-ads): Paid search and advertising management
+- [Brand Development](https://mccollinsmedia.com/services/brand-development): Cohesive brand identities for global audiences
+- [Web Development](https://mccollinsmedia.com/services/web-development): High-performance, responsive, conversion-focused websites
+- [Performance Marketing](https://mccollinsmedia.com/services/performance-marketing): Data-driven, cross-border campaigns focused on ROI
+- [SEO](https://mccollinsmedia.com/services/seo): Search engine optimization
+- [Marketing Automation](https://mccollinsmedia.com/services/marketing-automation): Automation for sustainable, consistent growth
+- [Content Production](https://mccollinsmedia.com/services/content-production): Cinematic, strategy-led content
+- [Social Media Marketing](https://mccollinsmedia.com/services/social-media-marketing): Community building and engagement through social content
+- [Google Ads](https://mccollinsmedia.com/services/google-ads): Paid search and advertising management
 
 ## Contact
 
@@ -34,7 +34,7 @@ McCollins Media works across industries including real estate, luxury, food & be
 
 ## Optional
 
-- [Privacy Policy](https://www.mccollinsmedia.com/privacy-policy)
-- [Cookies Policy](https://www.mccollinsmedia.com/cookies-policy)
-- [Terms & Conditions](https://www.mccollinsmedia.com/terms-conditions)
-- [Sitemap](https://www.mccollinsmedia.com/sitemap.xml)
+- [Privacy Policy](https://mccollinsmedia.com/privacy-policy)
+- [Cookies Policy](https://mccollinsmedia.com/cookies-policy)
+- [Terms & Conditions](https://mccollinsmedia.com/terms-conditions)
+- [Sitemap](https://mccollinsmedia.com/sitemap.xml)

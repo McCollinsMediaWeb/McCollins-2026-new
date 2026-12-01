@@ -1,4 +1,4 @@
-# robots.txt for https://www.mccollinsmedia.com/
+# robots.txt for https://mccollinsmedia.com/
 
 User-agent: *
 Allow: /
@@ -6,4 +6,4 @@ Disallow: /api/
 
 # Do not block /_next/ - search engines need its CSS/JS to render the site
 
-Sitemap: https://www.mccollinsmedia.com/sitemap.xml
+Sitemap: https://mccollinsmedia.com/sitemap.xml

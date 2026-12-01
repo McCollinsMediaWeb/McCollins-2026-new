@@ -18,7 +18,7 @@ export const metadata = {
     "Book a brand strategy call with McCollins Media, an award-winning brand development and positioning agency serving Dubai, Abu Dhabi and the GCC.",
   alternates: {
     canonical:
-      "https://www.mccollinsmedia.com/brand-development-dubai-and-abudhabi-book-now",
+      "https://mccollinsmedia.com/brand-development-dubai-and-abudhabi-book-now",
   },
   robots: {
     index: true,

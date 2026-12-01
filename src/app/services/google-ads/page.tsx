@@ -13,7 +13,7 @@ export const metadata = {
   title: "Digital Marketing Company in UAE | Performance Marketing Agency Dubai - Mccollins Media",
   description: "Digital Marketing Company in UAE | Performance Marketing Agency Dubai - Mccollins Media",
   alternates: {
-    canonical: "https://www.mccollinsmedia.com/services/google-ads",
+    canonical: "https://mccollinsmedia.com/services/google-ads",
   },
   robots: {
     index: true,

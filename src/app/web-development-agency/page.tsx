@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   description:
     "McCollins Media designs and develops high-performance digital platforms, enterprise web apps, headless e-commerce, and bespoke digital experiences across Dubai, Abu Dhabi, and the GCC.",
   alternates: {
-    canonical: "https://www.mccollinsmedia.com/web-development-agency",
+    canonical: "https://mccollinsmedia.com/web-development-agency",
   },
   robots: {
     index: true,

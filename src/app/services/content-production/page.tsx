@@ -10,7 +10,7 @@ export const metadata = {
   title: "McCollins Media Production",
   description: "Video, social, and explainer campaigns engineered for maximum conversion and global scale.",
   alternates: {
-    canonical: "https://www.mccollinsmedia.com/services/content-production",
+    canonical: "https://mccollinsmedia.com/services/content-production",
   },
   robots: {
     index: true,
