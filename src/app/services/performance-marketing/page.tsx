@@ -16,6 +16,9 @@ import PerformanceStatsSection from "./components/PerformanceStatsSection";
 export const metadata = {
   title: "Performance Marketing - McCollins Media",
   description: "Scalable, secure, and user-centric website and app design and development services.",
+  alternates: {
+    canonical: "https://mccollinsmedia.com/services/performance-marketing",
+  },
 };
 
 export default function PerformanceMarketingPage() {

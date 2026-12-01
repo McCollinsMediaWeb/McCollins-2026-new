@@ -7,6 +7,9 @@ import PerformancePillarsSection from "./components/PerformancePillarsSection";
 export const metadata = {
   title: "Marketing Automation - McCollins Media",
   description: "Accelerating digital growth and efficiency through intelligent, automated workflows that turn visitors into loyal customers.",
+  alternates: {
+    canonical: "https://mccollinsmedia.com/services/marketing-automation",
+  },
 };
 
 export default function MarketingAutomationPage() {
