@@ -54,6 +54,18 @@
   transform-origin: center center;
 }
 
+.heroHeadline {
+  align-self: flex-start;
+  margin: clamp(0.85rem, 1.5vw, 1.35rem) 0 0;
+  font-family: var(--font-delight), sans-serif;
+  font-size: clamp(0.8rem, 0.95vw, 0.95rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .heroSubtitleBar {
   position: absolute;
   right: var(--hero-pad);
@@ -348,13 +360,25 @@
 @media (max-width: 768px) {
   .homeHeroLanding {
     min-height: 60svh;
-    height: 60svh;
-    padding: clamp(8rem, 15svh, 10rem) var(--hero-pad) 1.5rem;
+    height: auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: clamp(1.75rem, 4svh, 2.5rem);
+    padding: clamp(7.5rem, 14svh, 9.5rem) var(--hero-pad) 2rem;
   }
 
   .heroLandingContent {
     min-height: 0;
     height: auto;
+  }
+
+  .heroHeadline {
+    align-self: center;
+    text-align: center;
+    margin-top: 0.85rem;
+    font-size: clamp(0.75rem, 3.1vw, 0.9rem);
+    letter-spacing: 0.06em;
   }
 
   .section {
@@ -366,10 +390,11 @@
   }
 
   .heroSubtitleBar {
-    top: 43%;
-    right: var(--hero-pad);
+    position: relative;
+    top: auto;
+    right: auto;
     bottom: auto;
-    left: var(--hero-pad);
+    left: auto;
     display: flex;
     flex-direction: column;
     align-items: center;

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -97,26 +97,22 @@ const SERVICES = [
 
 export default function ServicesPage() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   useGSAP(() => {
-    if (!mounted || !containerRef.current) return;
+    if (!containerRef.current) return;
 
     // Hero Intro
     const titleChars = containerRef.current.querySelectorAll("." + styles.titleChar);
     const heroDesc = containerRef.current.querySelector("." + styles.heroDesc);
 
     if (titleChars.length > 0) {
-      gsap.to(titleChars, {
-        y: 0,
+      gsap.from(titleChars, {
+        yPercent: 110,
         duration: 1.2,
         stagger: 0.04,
         ease: "power3.out",
         delay: 0.1,
+        clearProps: "transform",
       });
     }
 
@@ -203,9 +199,7 @@ export default function ServicesPage() {
       });
     }
 
-  }, { scope: containerRef, dependencies: [mounted] });
-
-  if (!mounted) return null;
+  }, { scope: containerRef });
 
   return (
     <div className={styles.servicesContainer} ref={containerRef}>

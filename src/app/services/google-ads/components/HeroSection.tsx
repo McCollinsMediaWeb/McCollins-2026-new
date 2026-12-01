@@ -58,7 +58,7 @@ export default function HeroSection() {
             <h1 className={styles.heroTitle}>
               <div style={{ overflow: "", display: "inline-block", marginRight: "0.25em", flexShrink: 0 }}>
                 <span className={`${styles.heroTitlePlayfair} hero-title-word`} style={{ display: "inline-block" }}>Google</span>
-              </div>
+              </div>{" "}
               <div style={{ overflow: "", display: "inline-block", flexShrink: 0 }}>
                 <span className={`${styles.heroTitleStrong} hero-title-word`} style={{ display: "inline-block" }}>ADS</span>
               </div>

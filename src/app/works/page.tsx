@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -79,26 +79,22 @@ const PROJECTS = [
 
 export default function WorksPage() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
 
   const router = useRouter();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   useGSAP(() => {
-    if (!mounted || !containerRef.current) return;
+    if (!containerRef.current) return;
 
     // Intro text animation
     const words = containerRef.current.querySelectorAll("." + styles.wordInner);
     if (words.length > 0) {
-      gsap.to(words, {
-        y: 0,
+      gsap.from(words, {
+        yPercent: 110,
         duration: 1.2,
         stagger: 0.02,
         ease: "power3.out",
         delay: 0.2,
+        clearProps: "transform",
       });
     }
 
@@ -141,9 +137,7 @@ export default function WorksPage() {
       }
     });
 
-  }, { scope: containerRef, dependencies: [mounted] });
-
-  if (!mounted) return null;
+  }, { scope: containerRef });
 
   const introText = "We help ambitious brands build sharper identities, stronger digital experiences, and growth-focused campaigns through strategy, design, content, and execution.";
 
@@ -153,10 +147,13 @@ export default function WorksPage() {
       {/* Intro Section */}
       <section className={styles.introSection}>
         <h1 className={styles.introText}>
-          {introText.split(" ").map((word, i) => (
-            <span key={i} className={styles.wordWrapper}>
-              <span className={styles.wordInner}>{word}</span>
-            </span>
+          {introText.split(" ").map((word, i, arr) => (
+            <React.Fragment key={i}>
+              <span className={styles.wordWrapper}>
+                <span className={styles.wordInner}>{word}</span>
+              </span>
+              {i < arr.length - 1 ? " " : null}
+            </React.Fragment>
           ))}
         </h1>
       </section>

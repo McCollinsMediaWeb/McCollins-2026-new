@@ -797,6 +797,7 @@ export default function Home() {
               ))}
             </svg>
           </div>
+          <h1 className={styles.heroHeadline}>Digital Marketing Agency in Dubai</h1>
         </div>
         <div className={`${styles.heroSubtitleBar} hero-subtitle-bar`}>
           <div className={`${styles.heroSubtitleCol} ${styles.left}`}>

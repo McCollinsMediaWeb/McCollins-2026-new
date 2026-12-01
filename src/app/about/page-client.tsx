@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -56,26 +56,22 @@ const AWARDS = [
 export default function AboutPage() {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
-  const [mounted, setMounted] = useState(false);
 
   const router = useRouter();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   useGSAP(() => {
-    if (!mounted || !containerRef.current) return;
+    if (!containerRef.current) return;
 
     // Hero Intro Animation
     const titleChars = titleRef.current?.querySelectorAll("." + styles.titleChar);
     if (titleChars && titleChars.length > 0) {
-      gsap.to(titleChars, {
-        y: 0,
+      gsap.from(titleChars, {
+        yPercent: 110,
         duration: 1.2,
         stagger: 0.05,
         ease: "power3.out",
         delay: 0.2,
+        clearProps: "transform",
       });
     }
 
@@ -176,9 +172,7 @@ export default function AboutPage() {
       });
     }
 
-  }, { scope: containerRef, dependencies: [mounted] });
-
-  if (!mounted) return null;
+  }, { scope: containerRef });
 
   return (
     <div className={styles.aboutContainer} ref={containerRef}>
@@ -196,7 +190,7 @@ export default function AboutPage() {
                 {char}
               </span>
             ))}
-          </span>
+          </span>{" "}
           <span className={styles.titleWord}>
             {"US".split("").map((char, i) => (
               <span key={i} className={styles.titleChar} style={{ fontFamily: "var(--font-playfair-display)", fontStyle: "italic", fontWeight: '500' }}>

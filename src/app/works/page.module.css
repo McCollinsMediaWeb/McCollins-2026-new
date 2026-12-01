@@ -27,12 +27,10 @@
   display: inline-block;
   overflow: hidden;
   vertical-align: top;
-  margin-right: 0.2em;
 }
 
 .wordInner {
   display: inline-block;
-  transform: translateY(110%);
   will-change: transform;
 }
 

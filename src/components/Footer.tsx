@@ -273,10 +273,10 @@ export default function Footer() {
           ) : (
             <>
               <div className={`${styles.topSection} footer-reveal`}>
-                <h2 className={styles.footerTitle}>
+                <p className={styles.footerTitle}>
                   <span className={styles.sansText}>Precision from the</span>{" "}
                   <span className={styles.italicText}>first click.</span>
-                </h2>
+                </p>
                 <div className={styles.linksGrid}>
                   {navLinksList}
                   {socialLinksList}
