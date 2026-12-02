@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { useRouter } from "next/navigation";
+import React from "react";
+import Link from "next/link";
 import styles from "./page.module.css";
 import Image from "next/image";
 
@@ -21,13 +21,16 @@ interface Article {
 interface BlogClientProps {
   initialBlogs: any[];
   initialCategories?: string[];
+  initialPage?: number;
+  initialCategory?: string;
 }
 
-export default function BlogClient({ initialBlogs, initialCategories = [] }: BlogClientProps) {
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const [currentPage, setCurrentPage] = useState(1);
-  const router = useRouter();
-
+export default function BlogClient({
+  initialBlogs,
+  initialCategories = [],
+  initialPage = 1,
+  initialCategory = "All",
+}: BlogClientProps) {
   const POSTS_PER_PAGE = 6;
 
   // Categories list starting with "All", followed strictly by categories defined in the blogs-category collection
@@ -41,6 +44,11 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
       )
     ),
   ];
+
+  const matchedCategory = categoriesList.find(
+    (c) => c.trim().toLowerCase() === initialCategory.trim().toLowerCase()
+  );
+  const selectedCategory = matchedCategory || "All";
 
   // Transform backend blogs into displayable Articles
   const articles: Article[] = initialBlogs.map((blog, index) => {
@@ -80,13 +88,24 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
     return (article.category || "").trim().toLowerCase() === selectedCategory.trim().toLowerCase();
   });
 
-  const handleCardClick = (blogUrl: string, id: string) => {
-    // Navigate using blogUrl slug if present, otherwise ID
-    const path = blogUrl ? `/blog/${blogUrl}` : `/blog/${id}`;
-    router.push(path);
+  const getBlogPostHref = (blogUrl: string, id: string) => {
+    return blogUrl ? `/blog/${blogUrl}` : `/blog/${id}`;
+  };
+
+  const getBlogListHref = (page: number, category: string) => {
+    const params = new URLSearchParams();
+    if (category !== "All") {
+      params.set("category", category);
+    }
+    if (page > 1) {
+      params.set("page", String(page));
+    }
+    const query = params.toString();
+    return query ? `/blog?${query}` : "/blog";
   };
 
   const totalPages = Math.ceil(filteredGridArticles.length / POSTS_PER_PAGE);
+  const currentPage = totalPages > 0 ? Math.min(Math.max(1, initialPage), totalPages) : 1;
   const paginatedArticles = filteredGridArticles.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
 
   return (
@@ -108,10 +127,9 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
 
         {/* Hero Banner Featured card (Right Column) */}
         {hasArticles && (
-          <div 
-            className={styles.featuredCard} 
-            onClick={() => handleCardClick(latestArticle.blogUrl, latestArticle.id)}
-            style={{ cursor: "pointer" }}
+          <Link
+            href={getBlogPostHref(latestArticle.blogUrl, latestArticle.id)}
+            className={styles.featuredCard}
           >
             <div className={styles.featuredCardNumber}>01</div>
             <span className={styles.featuredCardTag}>LATEST INSIGHT</span>
@@ -124,7 +142,7 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
             <div className={styles.visibilityBadge}>
               {latestArticle.category}
             </div>
-          </div>
+          </Link>
         )}
       </section>
 
@@ -139,25 +157,22 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
           {/* Category Filter Pills */}
           <div className={styles.filterPillsRow}>
             {categoriesList.map((category) => (
-              <button
+              <Link
                 key={category}
+                href={getBlogListHref(1, category)}
+                scroll={false}
                 className={`${styles.filterPill} ${selectedCategory.trim().toLowerCase() === category.trim().toLowerCase() ? styles.activePill : ""}`}
-                onClick={() => {
-                  setSelectedCategory(category);
-                  setCurrentPage(1);
-                }}
               >
                 {category}
-              </button>
+              </Link>
             ))}
           </div>
 
           {/* Featured Article Card (01) */}
           {showFeatured && (
-            <div 
+            <Link
+              href={getBlogPostHref(latestArticle.blogUrl, latestArticle.id)}
               className={styles.articleCard}
-              onClick={() => handleCardClick(latestArticle.blogUrl, latestArticle.id)}
-              style={{ cursor: "pointer" }}
             >
               <div className={styles.cardGraphicBox} style={latestArticle.photo ? { padding: 0 } : {}}>
                 {latestArticle.photo ? (
@@ -191,10 +206,10 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
                   <span className={styles.cardMeta}>
                     {latestArticle.category} &bull; {latestArticle.readTime} &bull; {latestArticle.tags}
                   </span>
-                  <button className={styles.readBtn}>Read article</button>
+                  <span className={styles.readBtn}>Read article</span>
                 </div>
               </div>
-            </div>
+            </Link>
           )}
 
           {/* Latest Thinking Section */}
@@ -209,11 +224,10 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
           <div className={styles.gridList}>
             {paginatedArticles.length > 0 ? (
               paginatedArticles.map((article) => (
-                <div 
-                  key={article.id} 
+                <Link
+                  key={article.id}
+                  href={getBlogPostHref(article.blogUrl, article.id)}
                   className={styles.gridCard}
-                  onClick={() => handleCardClick(article.blogUrl, article.id)}
-                  style={{ cursor: "pointer" }}
                 >
                   {/* Card top graphic block */}
                   <div className={`${styles.cardTopBlock} ${article.theme === "dark" ? styles.cardTopBlockDark : styles.cardTopBlockLight}`} style={article.photo ? { padding: 0 } : {}}>
@@ -264,7 +278,7 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
                       </span>
                     </div>
                   </div>
-                </div>
+                </Link>
               ))
             ) : (
               <div className={styles.noData}>No articles found in this category.</div>
@@ -273,42 +287,48 @@ export default function BlogClient({ initialBlogs, initialCategories = [] }: Blo
 
           {/* Pagination Controls */}
           {totalPages > 1 && (
-            <div className={styles.pagination}>
-              <button 
-                className={styles.pageBtn} 
-                onClick={() => {
-                  setCurrentPage(prev => Math.max(prev - 1, 1));
-                  window.scrollTo({ top: 400, behavior: 'smooth' });
-                }}
-                disabled={currentPage === 1}
-              >
-                &larr; Prev
-              </button>
-              
-              {Array.from({ length: totalPages }, (_, index) => (
-                <button
-                  key={index + 1}
-                  className={`${styles.pageBtn} ${currentPage === index + 1 ? styles.activePageBtn : ""}`}
-                  onClick={() => {
-                    setCurrentPage(index + 1);
-                    window.scrollTo({ top: 400, behavior: 'smooth' });
-                  }}
+            <nav className={styles.pagination} aria-label="Blog pagination">
+              {currentPage > 1 ? (
+                <Link
+                  href={getBlogListHref(currentPage - 1, selectedCategory)}
+                  className={styles.pageBtn}
                 >
-                  {index + 1}
-                </button>
-              ))}
+                  &larr; Prev
+                </Link>
+              ) : (
+                <span className={`${styles.pageBtn} ${styles.disabledPageBtn}`} aria-disabled="true">
+                  &larr; Prev
+                </span>
+              )}
 
-              <button 
-                className={styles.pageBtn} 
-                onClick={() => {
-                  setCurrentPage(prev => Math.min(prev + 1, totalPages));
-                  window.scrollTo({ top: 400, behavior: 'smooth' });
-                }}
-                disabled={currentPage === totalPages}
-              >
-                Next &rarr;
-              </button>
-            </div>
+              {Array.from({ length: totalPages }, (_, index) => {
+                const pageNum = index + 1;
+                const isActive = currentPage === pageNum;
+                return (
+                  <Link
+                    key={pageNum}
+                    href={getBlogListHref(pageNum, selectedCategory)}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`${styles.pageBtn} ${isActive ? styles.activePageBtn : ""}`}
+                  >
+                    {pageNum}
+                  </Link>
+                );
+              })}
+
+              {currentPage < totalPages ? (
+                <Link
+                  href={getBlogListHref(currentPage + 1, selectedCategory)}
+                  className={styles.pageBtn}
+                >
+                  Next &rarr;
+                </Link>
+              ) : (
+                <span className={`${styles.pageBtn} ${styles.disabledPageBtn}`} aria-disabled="true">
+                  Next &rarr;
+                </span>
+              )}
+            </nav>
           )}
 
         </div>

@@ -249,7 +249,7 @@ export default function Footer() {
         <p><Link href="/privacy-policy">Privacy Policy</Link></p>
         <p><Link href="/cookies-policy">Cookies Policy</Link></p>
         <p><Link href="/terms-conditions">Terms of Use</Link></p>
-        <p>©13–26</p>
+        <p>© 2013–2026</p>
       </div>
     </div>
   );

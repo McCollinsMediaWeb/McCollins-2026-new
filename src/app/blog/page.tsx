@@ -17,7 +17,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function BlogPage() {
+interface BlogPageProps {
+  searchParams: Promise<{ page?: string; category?: string }>;
+}
+
+export default async function BlogPage({ searchParams }: BlogPageProps) {
+  const resolvedSearchParams = await searchParams;
+  const parsedPage = Number.parseInt(resolvedSearchParams.page || "1", 10);
+  const initialPage = Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1;
+  const initialCategory = resolvedSearchParams.category || "All";
+
   const client = await clientPromise;
   const db = client.db("MccollinsMedia");
 
@@ -55,5 +64,12 @@ export default async function BlogPage() {
     return dateB - dateA;
   });
 
-  return <BlogClient initialBlogs={blogs} initialCategories={dbCategoryNames} />;
+  return (
+    <BlogClient
+      initialBlogs={blogs}
+      initialCategories={dbCategoryNames}
+      initialPage={initialPage}
+      initialCategory={initialCategory}
+    />
+  );
 }

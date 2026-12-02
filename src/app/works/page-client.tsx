@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import styles from "./page.module.css";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -79,8 +79,6 @@ const PROJECTS = [
 
 export default function WorksPage() {
   const containerRef = useRef<HTMLDivElement>(null);
-
-  const router = useRouter();
 
   useGSAP(() => {
     if (!containerRef.current) return;
@@ -162,7 +160,7 @@ export default function WorksPage() {
       <section className={styles.gallerySection}>
 
         {PROJECTS.map((project, idx) => (
-          <div key={idx} className={styles.projectBlock} onClick={() => router.push(project.url)}>
+          <Link key={idx} href={project.url} className={styles.projectBlock}>
             {project.title && (
               <div className={styles.projectBackgroundText}>
                 {project.title}
@@ -190,7 +188,7 @@ export default function WorksPage() {
                 {project.title}
               </div>
             )}
-          </div>
+          </Link>
         ))}
 
         {/* Strategy Divider */}
