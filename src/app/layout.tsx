@@ -79,6 +79,28 @@ export const metadata: Metadata = {
 import Footer from "@/components/Footer";
 import WhatsAppBubble from "@/components/WhatsAppBubble";
 
+const professionalServiceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "McCollins Media",
+  url: "https://mccollinsmedia.com",
+  email: "info@mccollinsmedia.com",
+  telephone: "+971 55 956 4135",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "G04, Loft Office 2, Entrance C, Dubai Media City",
+    addressLocality: "Dubai",
+    addressCountry: "AE",
+  },
+  sameAs: [
+    "https://www.instagram.com/mccollinsmedia/?hl=en",
+    "https://www.linkedin.com/company/mccollins-media/",
+    "https://www.facebook.com/mccollinsmedia/",
+    "https://www.tiktok.com/mccollinsmedia",
+    "https://www.x.com/@mccollinsmedia",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -89,6 +111,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${delight.variable} ${playfairDisplay.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(professionalServiceSchema),
+          }}
+        />
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

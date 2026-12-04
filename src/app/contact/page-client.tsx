@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -17,7 +17,6 @@ if (typeof window !== "undefined") {
 
 export default function ContactPage() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
 
   const router = useRouter();
   const [inquiryType, setInquiryType] = useState<"business">("business");
@@ -35,10 +34,6 @@ export default function ContactPage() {
   const [statusMessage, setStatusMessage] = useState("");
 
   const checkedItemsString = checkedItems.join(", ");
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const handleCheckboxChange = (value: string) => {
     if (checkedItems.includes(value)) {
@@ -128,19 +123,20 @@ export default function ContactPage() {
   };
 
   useGSAP(() => {
-    if (!mounted || !containerRef.current) return;
+    if (!containerRef.current) return;
 
     const tl = gsap.timeline();
 
     // Hero Text Reveal
     const heroChars = containerRef.current.querySelectorAll("." + styles.heroChar);
     if (heroChars.length > 0) {
-      tl.to(heroChars, {
-        y: 0,
+      tl.from(heroChars, {
+        yPercent: 100,
         duration: 1.2,
         stagger: 0.05,
         ease: "power4.out",
         delay: 0.1,
+        clearProps: "transform",
       });
     }
 
@@ -221,9 +217,7 @@ export default function ContactPage() {
       }
     }
 
-  }, { scope: containerRef, dependencies: [mounted] });
-
-  if (!mounted) return null;
+  }, { scope: containerRef });
 
   const titleWord = "CONTACT";
 

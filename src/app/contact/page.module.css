@@ -33,7 +33,6 @@
 
 .heroChar {
   display: inline-block;
-  transform: translateY(100%);
   will-change: transform;
 }
 
