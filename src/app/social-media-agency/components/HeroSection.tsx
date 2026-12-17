@@ -18,11 +18,10 @@ export default function HeroSection() {
     company: "",
     companywebsite: "",
     message: "",
-    techStack: "Next.js & React Digital Flagship",
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -54,8 +53,8 @@ export default function HeroSection() {
           company: formData.company,
           companyWebsite: formData.companywebsite,
           message: formData.message,
-          services: formData.techStack,
-          source: "Enterprise Web & App Engineering Landing Page",
+          services: "Social Media Marketing - Dubai & Abu Dhabi",
+          source: "Social Media Agency Landing Page",
           pageUrl: typeof window !== "undefined" ? window.location.href : "",
           recaptchaToken,
         }),
@@ -68,7 +67,7 @@ export default function HeroSection() {
 
       setFeedback({
         type: "success",
-        message: "Brief Received. An Executive Technical Lead will reach out within 24h.",
+        message: "Brief Received. A Social Media Strategist will reach out within 24h.",
       });
 
       setFormData({
@@ -78,7 +77,6 @@ export default function HeroSection() {
         company: "",
         companywebsite: "",
         message: "",
-        techStack: "Next.js & React Digital Flagship",
       });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong. Please try again.";
@@ -233,7 +231,7 @@ export default function HeroSection() {
 
         {/* Right Column: Direct Briefing Form Monolith */}
         <div className={styles.heroRight}>
-          <div className={`${styles.formCard} hero-form-card`} id="strategy-form">
+          <div className={`${styles.formCard} hero-form-card`} id="contact-form">
             <div className={styles.formGlow} />
 
             <div className={styles.formHeader}>
@@ -311,29 +309,6 @@ export default function HeroSection() {
                   value={formData.companywebsite}
                   onChange={handleChange}
                 />
-              </div>
-
-
-
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Primary Growth Focus</label>
-                <div className={styles.selectWrapper}>
-                  <select
-                    name="techStack"
-                    className={styles.selectField}
-                    value={formData.techStack}
-                    onChange={handleChange}
-                  >
-                    <option value="Viral Reels & Short-Form Content">Viral Reels & Short-Form Content</option>
-                    <option value="Full-Funnel Social Retainer (Multi-platform)">Full-Funnel Social Retainer (Multi-platform)</option>
-                    <option value="Community Management & Engagement">Community Management &amp; Engagement</option>
-                    <option value="Influencer Outreach & Creator Network">Influencer Outreach &amp; Creator Network</option>
-                    <option value="Performance Social & Paid Amplification">Performance Social &amp; Paid Amplification</option>
-                  </select>
-                  <svg className={styles.selectChevron} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
               </div>
 
               <div className={styles.inputGroup}>

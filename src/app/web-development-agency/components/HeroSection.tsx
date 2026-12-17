@@ -18,11 +18,10 @@ export default function HeroSection() {
     company: "",
     companywebsite: "",
     message: "",
-    techStack: "Next.js & React Digital Flagship",
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -54,7 +53,7 @@ export default function HeroSection() {
           company: formData.company,
           companyWebsite: formData.companywebsite,
           message: formData.message,
-          services: formData.techStack,
+          services: "Website Development - Dubai & Abu Dhabi",
           source: "Enterprise Web & App Engineering Landing Page",
           pageUrl: typeof window !== "undefined" ? window.location.href : "",
           recaptchaToken,
@@ -78,7 +77,6 @@ export default function HeroSection() {
         company: "",
         companywebsite: "",
         message: "",
-        techStack: "Next.js & React Digital Flagship",
       });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : "Something went wrong. Please try again.";
@@ -228,7 +226,7 @@ export default function HeroSection() {
 
         {/* Right Column: Direct Briefing Form Monolith */}
         <div className={styles.heroRight}>
-          <div className={`${styles.formCard} hero-form-card`} id="strategy-form">
+          <div className={`${styles.formCard} hero-form-card`} id="contact-form">
             <div className={styles.formGlow} />
 
             <div className={styles.formHeader}>
@@ -319,27 +317,6 @@ export default function HeroSection() {
                   value={formData.message}
                   onChange={handleChange}
                 />
-              </div>
-
-              <div className={styles.inputGroup}>
-                <label className={styles.inputLabel}>Primary Tech Stack</label>
-                <div className={styles.selectWrapper}>
-                  <select
-                    name="techStack"
-                    className={styles.selectField}
-                    value={formData.techStack}
-                    onChange={handleChange}
-                  >
-                    <option value="Next.js & React Digital Flagship">Next.js &amp; React Digital Flagship</option>
-                    <option value="Headless Shopify Plus E-Commerce">Headless Shopify Plus E-Commerce</option>
-                    <option value="Sitecore DXP Composable Enterprise">Sitecore DXP Composable Enterprise</option>
-                    <option value="WordPress VIP Enterprise CMS">WordPress VIP Enterprise CMS</option>
-                    <option value="Custom Web Application / SaaS Portal">Custom Web Application / SaaS Portal</option>
-                  </select>
-                  <svg className={styles.selectChevron} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <path d="M19 9l-7 7-7-7" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
               </div>
 
               <RecaptchaCheckbox theme="dark" />

@@ -313,6 +313,7 @@
 }
 
 .formCard {
+  scroll-margin-top: 110px;
   background: #181818;
   border: 1px solid #2a2a2a;
   border-radius: 16px;

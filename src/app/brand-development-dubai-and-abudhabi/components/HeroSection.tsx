@@ -11,7 +11,7 @@ export default function HeroSection({ bookingUrl }: HeroSectionProps) {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState("");
-  const [formData, setFormData] = useState({ fullName: "", company: "", phone: "", email: "", budget: "", message: "" });
+  const [formData, setFormData] = useState({ fullName: "", company: "", phone: "", email: "", message: "" });
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -20,7 +20,6 @@ export default function HeroSection({ bookingUrl }: HeroSectionProps) {
       !formData.company.trim() ||
       !formData.phone.trim() ||
       !formData.email.trim() ||
-      !formData.budget.trim() ||
       isSubmitting
     ) {
       return;
@@ -30,10 +29,7 @@ export default function HeroSection({ bookingUrl }: HeroSectionProps) {
     setIsSubmitting(true);
     try {
       const currentUrl = window.location.href;
-      const messageContent = [
-        formData.message.trim(),
-        formData.budget ? `Project budget: ${formData.budget}` : ""
-      ].filter(Boolean).join("\n\n") || "Not specified";
+      const messageContent = formData.message.trim() || "Not specified";
 
       const response = await fetch("/api/form-submit", {
         method: "POST",
@@ -99,7 +95,7 @@ export default function HeroSection({ bookingUrl }: HeroSectionProps) {
         </div>
 
         <div className={styles.heroRight}>
-          <div className={styles.formCard} id="strategy-form">
+          <div className={styles.formCard} id="contact-form">
             {bookingUrl ? (
               <div className={styles.bookingContent}>
                 <div className={styles.formHeader}>
@@ -129,9 +125,6 @@ export default function HeroSection({ bookingUrl }: HeroSectionProps) {
                   <input className={styles.input} type="text" placeholder="Company name" required value={formData.company} onChange={(event) => setFormData({ ...formData, company: event.target.value })} />
                   <input className={styles.input} type="tel" placeholder="Phone number" required value={formData.phone} onChange={(event) => setFormData({ ...formData, phone: event.target.value })} />
                   <input className={styles.input} type="email" placeholder="Work email" required value={formData.email} onChange={(event) => setFormData({ ...formData, email: event.target.value })} />
-                  <select className={`${styles.input} ${styles.select}`} required value={formData.budget} onChange={(event) => setFormData({ ...formData, budget: event.target.value })} aria-label="Project budget">
-                    <option value="">Project budget</option><option value="Below AED 25k">Below AED 25k</option><option value="AED 25k-50k">AED 25k-50k</option><option value="AED 50k-100k">AED 50k-100k</option><option value="AED 100k-250k">AED 100k-250k</option><option value="AED 250k+">AED 250k+</option>
-                  </select>
                   <textarea
                     className={`${styles.input} ${styles.textarea}`}
                     placeholder="Message"
