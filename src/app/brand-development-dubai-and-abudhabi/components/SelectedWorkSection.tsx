@@ -133,7 +133,7 @@ export default function SelectedWorkSection() {
                 <div className={styles.workImageWrapper}>
                   <Image
                     src={work.image}
-                    alt={work.title}
+                    alt={`${work.title} — ${work.subtitle} branding project`}
                     fill
                     sizes="(max-width: 768px) calc(100vw - 40px), (max-width: 1200px) 50vw, 1720px"
                     className={styles.workImage}
@@ -179,7 +179,7 @@ export default function SelectedWorkSection() {
                 <div className={styles.awardImageWrapper}>
                   <Image
                     src={award.image}
-                    alt={award.title}
+                    alt={`${award.title} — brand consultancy recognition`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className={styles.awardImage}

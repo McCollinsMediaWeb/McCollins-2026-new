@@ -165,7 +165,7 @@ export default function HeroSection() {
 
           <h1 className={`${styles.heroTitle} hero-title`}>
             <span className={`${styles.heroTitleRow} hero-title-line`}>
-              ENGINEER A DIGITAL FLAGSHIP
+              WEB DEVELOPMENT COMPANY DUBAI
             </span>
             <span className={`${styles.heroTitleRow} hero-title-line`}>
               <span className={styles.heroTitleItalic}>the gcc</span>
@@ -174,7 +174,7 @@ export default function HeroSection() {
           </h1>
 
           <p className={`${styles.heroDescription} hero-desc`}>
-            McCollins Media designs and develops high-performance digital platforms, enterprise web apps, headless e-commerce, and bespoke digital experiences that load in milliseconds, convert high-value regional prospects, and establish undeniable market authority.
+            Partner with a senior web development agency Dubai brands rely on for web design and development Dubai, high-speed Next.js platforms, headless commerce, and conversion-focused architectures built to turn traffic into pipeline.
           </p>
 
           <div className="hero-desc" style={{ marginTop: "24px", marginBottom: "8px" }}>

@@ -165,7 +165,7 @@ export default function HeroSection() {
 
           <h1 className={`${styles.heroTitle} hero-title`}>
             <span className={`${styles.heroTitleRow} hero-title-line`}>
-              Build a social presence
+              Social Media Agency Dubai
             </span>
             <span className={`${styles.heroTitleRow} hero-title-line`}>
               <span className={styles.heroTitleItalic}>the gcc</span>
@@ -174,7 +174,7 @@ export default function HeroSection() {
           </h1>
 
           <p className={`${styles.heroDescription} hero-desc`}>
-            Content systems, viral short-form reels, and performance ecosystems engineered with 15+ years of regional mastery. We help tier-one brands dominate feeds, foster rabid community loyalty, and command authority across Instagram, TikTok, LinkedIn, and Snapchat.
+            Work with a full-service social media marketing agency Dubai teams rely on for high-impact Reels, creator storytelling, and performance-driven social media marketing services Dubai across Instagram, TikTok, LinkedIn, and Snapchat.
           </p>
 
           <div className="hero-desc" style={{ marginTop: "24px", marginBottom: "8px" }}>

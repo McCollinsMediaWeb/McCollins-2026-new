@@ -92,7 +92,7 @@ export default function FiveStepSection() {
           <div className={styles.cardImageWrapper}>
             <Image
               src="/brand-development-dubai-and-abudhabi/positioning-bg.png"
-              alt="Design"
+              alt="Brand positioning and visual identity design Dubai moodboard"
               fill
               sizes="(max-width: 768px) calc(100vw - 40px), 380px"
               className={styles.cardImage}
@@ -117,7 +117,7 @@ export default function FiveStepSection() {
           <div className={styles.cardImageWrapper}>
             <Image
               src="/brand-development-dubai-and-abudhabi/brand-collateral-bg.png"
-              alt="Brand Collateral Background"
+              alt="Corporate identity design Dubai stationery background"
               fill
               sizes="(max-width: 768px) calc(100vw - 40px), 380px"
               className={styles.cardImage}
@@ -126,7 +126,7 @@ export default function FiveStepSection() {
           <div className={styles.cardOverlayImageWrapper}>
             <Image
               src="/brand-development-dubai-and-abudhabi/brand-collateral-image.png"
-              alt="Brand Collateral Overlay"
+              alt="Brand guidelines design Dubai collateral mockup"
               fill
               sizes="(max-width: 768px) 70vw, 266px"
               className={styles.cardOverlayImage}

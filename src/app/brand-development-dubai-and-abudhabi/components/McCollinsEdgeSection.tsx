@@ -49,7 +49,7 @@ export default function McCollinsEdgeSection() {
         <div className={`${styles.edgeLeft} edge-anim-left`}>
           <Image
             src="/brand-development-dubai-and-abudhabi/arab-market-image-2.jpg"
-            alt="Built for the Arab Market"
+            alt="Bilingual branding Arabic English Dubai regional market strategy visual"
             width={720}
             height={480}
             className={styles.edgeImage}

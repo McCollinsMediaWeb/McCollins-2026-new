@@ -65,12 +65,12 @@ export default function HeroSection({ bookingUrl }: HeroSectionProps) {
     <section className={styles.heroSection}>
       <div className={styles.heroContainer}>
         <div className={styles.heroLeft}>
-          <span className={styles.kicker}>BRAND DEVELOPMENT · DUBAI · ABU DHABI</span>
-          <h1 className={styles.heroTitle}>Branding Agency in Dubai and Abu Dhabi</h1>
+          <span className={styles.kicker}>BRANDING SERVICES · DUBAI · ABU DHABI</span>
+          <h1 className={styles.heroTitle}>Branding Agency Dubai Built for Modern Leaders</h1>
           <p className={styles.heroRating}>Rated 4.4/5 on Google</p>
           <p className={styles.heroSubtitle}>
-            Build or refresh a brand for Dubai and Abu Dhabi audiences with clear positioning,
-            bilingual identity and practical guidelines for digital, print and physical spaces.
+            Partner with an experienced brand agency Dubai teams trust for clear market positioning,
+            distinctive logo and brand identity Dubai craftsmanship, and practical bilingual guidelines.
           </p>
           <div className={styles.heroActions}>
             <CTAButton variant="primary" className={styles.heroCtaBtn} />

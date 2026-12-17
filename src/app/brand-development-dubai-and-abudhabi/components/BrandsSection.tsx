@@ -33,7 +33,7 @@ export default function BrandsSection() {
                       <div className={styles.brandLogoWrapper} key={`${alt}-${copyIndex}`}>
                         <Image
                           src={src}
-                          alt={copyIndex === 0 ? alt : ""}
+                          alt={copyIndex === 0 ? `${alt} — branding agency Dubai client` : ""}
                           fill
                           sizes="(max-width: 768px) 34vw, 14vw"
                           className={styles.brandLogo}

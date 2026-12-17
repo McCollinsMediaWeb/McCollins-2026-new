@@ -13,10 +13,16 @@ import MasonrySection from "./components/MasonrySection";
 import FaqSection from "./components/FaqSection";
 import PrecisionCtaSection from "./components/PrecisionCtaSection";
 import { SectionCtaBand } from "../../components/CTAButton";
+import {
+  ServiceShowcaseSection,
+  ServingRegionalSection,
+} from "../../components/LandingSeoSections";
+import { BRAND_SERVICES, BRAND_ABU_DHABI_HIGHLIGHTS } from "./seo-data";
 
 export const metadata = {
-  title: "Brand Development Company in Dubai & Abu Dhabi | McCollins Media",
-  description: "Award-winning brand development and positioning agency in Dubai & Abu Dhabi. Crafting iconic brand identities and bilingual visual systems across the GCC.",
+  title: "Branding Agency Dubai | McCollins Media",
+  description:
+    "McCollins Media is a brand development agency Dubai businesses choose for brand identity design Dubai, positioning strategy, and bilingual visual systems.",
   alternates: {
     canonical: "https://mccollinsmedia.com/brand-development-dubai-and-abudhabi",
   },
@@ -32,6 +38,13 @@ export default function BrandDevelopmentDubaiAbuDhabiPage() {
       <HeroSection />
       <BrandsSection />
       <WhatIsIncludedSection />
+      <ServiceShowcaseSection
+        theme="light"
+        kicker="SPECIALIZED BRANDING SERVICES"
+        heading="End-to-End Brand Capabilities Built for the UAE"
+        subheading="Every engagement combines strategic rigor and regional craft tailored to your growth stage."
+        items={BRAND_SERVICES}
+      />
       <SectionCtaBand
         theme="light"
         heading="Ready to build a brand that leads in Dubai & Abu Dhabi?"
@@ -48,6 +61,12 @@ export default function BrandDevelopmentDubaiAbuDhabiPage() {
         subheading="Request a tailored brand development scope and project proposal for your team."
       />
       <MasonrySection />
+      <ServingRegionalSection
+        theme="light"
+        heading="Serving Dubai & Abu Dhabi"
+        intro="Our senior strategists and designers partner with ambitious organizations across Dubai Media City, Abu Dhabi, and the wider UAE to craft cohesive brands built for regional authority."
+        highlights={BRAND_ABU_DHABI_HIGHLIGHTS}
+      />
       <FaqSection />
       <PrecisionCtaSection />
     </main>

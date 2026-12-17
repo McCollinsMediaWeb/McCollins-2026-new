@@ -13,50 +13,50 @@ if (typeof window !== "undefined") {
 const CAPABILITIES = [
   {
     index: "01 // ARCHITECTURE",
-    title: "CUSTOM WEB DEV",
-    desc: "Tailored web solutions engineered to stand out, elevate brand value, and integrate seamlessly with enterprise backend ecosystems and multi-cloud databases.",
+    title: "CUSTOM WEB DEVELOPMENT DUBAI",
+    desc: "Tailored engineering built to stand out, elevate brand value, and integrate seamlessly with CRM, ERP, and cloud APIs.",
     action: "TECH SPEC",
   },
   {
     index: "02 // PERFORMANCE",
-    title: "TECHNOLOGY FIRST",
-    desc: "Modern Jamstack, headless architectures, React, Next.js, and customizable modern website features built for instant edge-delivery and zero perceptual lag.",
+    title: "BUSINESS WEBSITE DEVELOPMENT DUBAI",
+    desc: "Modern React, Next.js, and headless builds designed by an agile website development agency Dubai companies partner with for speed.",
     action: "FRAMEWORKS",
   },
   {
     index: "03 // COMMERCE",
     title: "E-COMMERCE DEVELOPMENT",
-    desc: "High-converting, frictionless Shopify Plus and headless commerce architectures built to maximize checkout completion, average order value, and lifetime retention.",
+    desc: "High-converting Shopify Plus, WooCommerce, and headless commerce builds crafted to maximize checkout completion and retention.",
     action: "COMMERCE LAB",
   },
   {
     index: "04 // ENTERPRISE",
-    title: "CORPORATE WEBSITES",
-    desc: "Digital flagships engineered for conglomerates, sovereign holdings, government entities, and luxury brands that command institutional authority and global credibility.",
+    title: "CORPORATE WEBSITE DEVELOPMENT DUBAI",
+    desc: "Resilient digital flagships engineered for conglomerates, government entities, and luxury brands across the region.",
     action: "VIEW STANDARDS",
   },
   {
     index: "05 // GROWTH",
     title: "LEAD GENERATION FUNNELS",
-    desc: "High-intent conversion funnels, landing page matrices, and interactive calculators designed to turn high-value paid media into qualified enterprise pipeline.",
+    desc: "Conversion-focused architecture from a senior website design company Dubai marketers choose to turn ad clicks into pipeline.",
     action: "CONVERSION PROTOCOL",
   },
   {
     index: "06 // RELIABILITY",
     title: "ANNUAL MAINTENANCE & SLA",
-    desc: "24/7 proactive security patching, performance monitoring, cloud hosting orchestration (AWS / Azure), and continuous feature sprints directly from Dubai.",
+    desc: "24/7 security patching, uptime monitoring, cloud hosting orchestration, and continuous feature sprints directly from Dubai.",
     action: "SLA DETAILS",
   },
   {
     index: "07 // VISIBILITY",
     title: "TECHNICAL SEO & SPEED",
-    desc: "Core Web Vitals excellence, deep structured JSON-LD schemas, crawl budget optimization, and bilingual English-Arabic search engine index dominance.",
+    desc: "Core Web Vitals excellence, structured JSON-LD schemas, clean semantic markup, and bilingual search engine readiness.",
     action: "SPEED AUDIT",
   },
   {
     index: "08 // SECURITY",
-    title: "SAFE, COMPLIANT & SECURE",
-    desc: "Bank-grade SSL, GDPR / UAE Federal Data Protection Law compliance, ISO security audits, WAF protection, and zero-trust GitOps deployment pipelines.",
+    title: "ENTERPRISE COMPLIANCE",
+    desc: "Bank-grade SSL, UAE data protection compliance, ISO security standards, and disciplined CI/CD deployment practices trusted alongside top web development companies Dubai offers.",
     action: "SECURITY BRIEFS",
   },
 ];
@@ -119,7 +119,7 @@ export default function WhatsIncludedSection() {
                 </span>
               </h2>
               <p className={`${styles.sectionDescription} cap-editorial-anim`}>
-                We eliminate fragile templates and slow legacy builds. Every web build operates as an engineered digital flagship, combining human-centric UI/UX design with scalable, high-velocity frontend and cloud infrastructure.
+                Our in-house website developers Dubai team eliminates fragile templates and slow legacy builds. Every digital flagship combines UX strategy with scalable frontend and cloud engineering.
               </p>
             </div>
 

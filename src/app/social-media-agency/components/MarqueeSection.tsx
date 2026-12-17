@@ -12,23 +12,23 @@ if (typeof window !== "undefined") {
 }
 
 const BRAND_ROW_1 = [
-  { src: "/home-page-brands/Toshiba_logo 1.webp", alt: "Toshiba" },
-  { src: "/home-page-brands/Pioneer_logo 1.webp", alt: "Pioneer" },
-  { src: "/home-page-brands/costa-coffee-white.png.webp", alt: "Costa Coffee" },
-  { src: "/home-page-brands/mmi-white.png.webp", alt: "MMI" },
-  { src: "/home-page-brands/oak-berry-white.png.webp", alt: "Oak Berry" },
-  { src: "/home-page-brands/dxb-white.png.webp", alt: "Dubai Airport Freezone" },
-  { src: "/home-page-brands/fujifilm-white.png.webp", alt: "Fujifilm" },
+  { src: "/home-page-brands/Toshiba_logo 1.webp", alt: "Toshiba social media marketing Dubai client" },
+  { src: "/home-page-brands/Pioneer_logo 1.webp", alt: "Pioneer regional social media client" },
+  { src: "/home-page-brands/costa-coffee-white.png.webp", alt: "Costa Coffee UAE social campaign client" },
+  { src: "/home-page-brands/mmi-white.png.webp", alt: "MMI social media content Dubai client" },
+  { src: "/home-page-brands/oak-berry-white.png.webp", alt: "Oak Berry lifestyle social marketing client" },
+  { src: "/home-page-brands/dxb-white.png.webp", alt: "Dubai Airport Freezone digital campaign client" },
+  { src: "/home-page-brands/fujifilm-white.png.webp", alt: "Fujifilm creator campaign client" },
 ];
 
 const BRAND_ROW_2 = [
-  { src: "/home-page-brands/trader-vics-white.png.webp", alt: "Trader Vic's" },
-  { src: "/home-page-brands/wagamama-white.png.webp", alt: "Wagamama" },
-  { src: "/home-page-brands/rta-white.png.webp", alt: "RTA" },
-  { src: "/home-page-brands/energizer-white.png.webp", alt: "Energizer" },
-  { src: "/home-page-brands/damac-white.png.webp", alt: "Damac" },
-  { src: "/home-page-brands/trader-vics-white.png.webp", alt: "Trader Vic's" },
-  { src: "/home-page-brands/wagamama-white.png.webp", alt: "Wagamama" },
+  { src: "/home-page-brands/trader-vics-white.png.webp", alt: "Trader Vic's restaurant social media Dubai client" },
+  { src: "/home-page-brands/wagamama-white.png.webp", alt: "Wagamama UAE social media management client" },
+  { src: "/home-page-brands/rta-white.png.webp", alt: "RTA Dubai public campaign client" },
+  { src: "/home-page-brands/energizer-white.png.webp", alt: "Energizer regional social advertising client" },
+  { src: "/home-page-brands/damac-white.png.webp", alt: "DAMAC real estate social media Dubai client" },
+  { src: "/home-page-brands/trader-vics-white.png.webp", alt: "Trader Vic's social content partner" },
+  { src: "/home-page-brands/wagamama-white.png.webp", alt: "Wagamama community management partner" },
 ];
 
 export default function MarqueeSection() {

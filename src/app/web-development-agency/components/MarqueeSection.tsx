@@ -12,23 +12,23 @@ if (typeof window !== "undefined") {
 }
 
 const BRAND_ROW_1 = [
-  { src: "/home-page-brands/Toshiba_logo 1.webp", alt: "Toshiba" },
-  { src: "/home-page-brands/Pioneer_logo 1.webp", alt: "Pioneer" },
-  { src: "/home-page-brands/costa-coffee-white.png.webp", alt: "Costa Coffee" },
-  { src: "/home-page-brands/mmi-white.png.webp", alt: "MMI" },
-  { src: "/home-page-brands/oak-berry-white.png.webp", alt: "Oak Berry" },
-  { src: "/home-page-brands/dxb-white.png.webp", alt: "Dubai Airport Freezone" },
-  { src: "/home-page-brands/fujifilm-white.png.webp", alt: "Fujifilm" },
+  { src: "/home-page-brands/Toshiba_logo 1.webp", alt: "Toshiba website development Dubai client" },
+  { src: "/home-page-brands/Pioneer_logo 1.webp", alt: "Pioneer digital platform Dubai client" },
+  { src: "/home-page-brands/costa-coffee-white.png.webp", alt: "Costa Coffee UAE web partner" },
+  { src: "/home-page-brands/mmi-white.png.webp", alt: "MMI e-commerce Dubai client" },
+  { src: "/home-page-brands/oak-berry-white.png.webp", alt: "Oak Berry web experience client" },
+  { src: "/home-page-brands/dxb-white.png.webp", alt: "Dubai Airport Freezone enterprise web client" },
+  { src: "/home-page-brands/fujifilm-white.png.webp", alt: "Fujifilm regional web development client" },
 ];
 
 const BRAND_ROW_2 = [
-  { src: "/home-page-brands/trader-vics-white.png.webp", alt: "Trader Vic's" },
-  { src: "/home-page-brands/wagamama-white.png.webp", alt: "Wagamama" },
-  { src: "/home-page-brands/rta-white.png.webp", alt: "RTA" },
-  { src: "/home-page-brands/energizer-white.png.webp", alt: "Energizer" },
-  { src: "/home-page-brands/damac-white.png.webp", alt: "Damac" },
-  { src: "/home-page-brands/trader-vics-white.png.webp", alt: "Trader Vic's" },
-  { src: "/home-page-brands/wagamama-white.png.webp", alt: "Wagamama" },
+  { src: "/home-page-brands/trader-vics-white.png.webp", alt: "Trader Vic's hospitality web design client" },
+  { src: "/home-page-brands/wagamama-white.png.webp", alt: "Wagamama UAE digital ordering client" },
+  { src: "/home-page-brands/rta-white.png.webp", alt: "RTA Dubai digital partner" },
+  { src: "/home-page-brands/energizer-white.png.webp", alt: "Energizer regional campaign web client" },
+  { src: "/home-page-brands/damac-white.png.webp", alt: "DAMAC corporate website client" },
+  { src: "/home-page-brands/trader-vics-white.png.webp", alt: "Trader Vic's web development showcase" },
+  { src: "/home-page-brands/wagamama-white.png.webp", alt: "Wagamama web platform showcase" },
 ];
 
 export default function MarqueeSection() {

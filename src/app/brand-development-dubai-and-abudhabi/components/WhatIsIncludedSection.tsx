@@ -13,31 +13,31 @@ if (typeof window !== "undefined") {
 const INCLUDED_POINTS = [
   {
     title: "BRAND STRATEGY",
-    desc: "The foundation that defines what your brand stands for and how it wins.",
+    desc: "Guidance from a dedicated brand strategy agency Dubai leaders trust to define what your brand stands for and how it wins.",
   },
   {
     title: "LOGO DESIGN",
-    desc: "A distinctive mark built to work across every touchpoint and scale.",
+    desc: "Distinctive marks built by a senior brand identity agency Dubai teams rely on across digital, packaging, and signage.",
   },
   {
     title: "VISUAL IDENTITY",
-    desc: "Color, typography, imagery and guidelines that give your brand instant strength.",
+    desc: "Cohesive color, typography, and imagery systems designed for lasting impact by our brand identity design Dubai studio.",
   },
   {
     title: "BRAND POSITIONING",
-    desc: "A clear market position and message that resonates with your audience.",
+    desc: "Focused differentiation from a results-driven brand positioning agency Dubai companies partner with to stand out.",
   },
   {
     title: "BRAND GUIDELINES",
-    desc: "A complete playbook so your team applies the brand consistently.",
+    desc: "A clear visual and verbal playbook built by a seasoned brand consultancy Dubai teams trust for consistent rollout.",
   },
   {
     title: "TAGLINES & NAMING",
-    desc: "Names and lines that carry the brand's voice in a single phrase.",
+    desc: "Memorable brand names and lines shaped by a collaborative brand development company Dubai businesses grow with.",
   },
   {
     title: "LOOK & FEEL",
-    desc: "A cohesive visual language across digital, print and physical spaces.",
+    desc: "Seamless evolution led by an experienced rebranding agency Dubai companies choose among the top branding agencies Dubai offers.",
   },
 ];
 

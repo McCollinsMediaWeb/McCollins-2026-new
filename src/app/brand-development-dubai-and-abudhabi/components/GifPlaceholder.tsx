@@ -32,7 +32,7 @@ export default function GifPlaceholder() {
       <div className={`${styles.gifBox} gif-box`} style={{ position: "relative", overflow: "hidden" }}>
         <Image
           src="/brand-development/new-brand-gif.gif"
-          alt="Brand Development Process"
+          alt="Brand development agency Dubai visual identity animation process"
           fill
           unoptimized
           style={{ objectFit: "cover" }}

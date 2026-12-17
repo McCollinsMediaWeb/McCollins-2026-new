@@ -13,50 +13,50 @@ if (typeof window !== "undefined") {
 const CAPABILITIES = [
   {
     index: "01 // Architecture",
-    title: "Strategy Planning",
-    desc: "Platform-specific social architectures aligning enterprise business goals, regional consumer habits, cultural content pillars, and relentless follower growth loops.",
+    title: "Social Media Management Agency Dubai",
+    desc: "Platform-specific calendars aligning business objectives, regional habits, cultural pillars, and consistent organic audience growth.",
     action: "Audience Matrix",
   },
   {
     index: "02 // Motion",
     title: "Viral Reels & Short-Form",
-    desc: "Reels, TikToks, and snackable video built around 3-second retention hooks, regional sound trends, rapid visual storytelling, and platform-native formats that break algorithms.",
+    desc: "Reels, TikToks, and snackable video built around 3-second retention hooks, local sound trends, and rapid visual storytelling.",
     action: "Full Video Lab",
   },
   {
     index: "03 // Engagement",
-    title: "Community Management",
-    desc: "Active community building through lightning-fast bilingual responses, inbound direct messages, interactive story quizzes, UGC prompts, and strategic comment moderation.",
+    title: "Social Media Management Company Dubai",
+    desc: "Responsive bilingual engagement across comments, DMs, story polls, and moderation protecting your reputation seven days a week.",
     action: "7-Day Coverage",
   },
   {
     index: "04 // Delivery",
-    title: "Platform Management",
-    desc: "Flawless calendar orchestration across Instagram, TikTok, Facebook, LinkedIn, and Snapchat with high-cadence scheduling, grid aesthetics, and tone governance.",
+    title: "Social Media Management Dubai",
+    desc: "End-to-end publishing orchestration across Instagram, TikTok, Facebook, LinkedIn, and Snapchat with disciplined visual governance.",
     action: "Multi-Platform Cadence",
   },
   {
     index: "05 // Moments",
     title: "Campaign Buzz",
-    desc: "High-impact viral stunts and seasonal moments tailored for Ramadan, UAE National Day, Saudi Founding Day, flagship store launches, and city-wide activations.",
+    desc: "High-impact cultural activations tailored for Ramadan, UAE National Day, Saudi Founding Day, flagship launches, and regional events.",
     action: "GCC Cultural Calendar",
   },
   {
     index: "06 // Creators",
     title: "Influencer Outreach",
-    desc: "Bespoke creator shortlisting, rate negotiation, gifting campaigns, and creative oversight to guarantee genuine brand advocacy rather than hollow placement.",
+    desc: "Creator shortlisting, briefing, rate negotiation, and campaign tracking ensuring authentic advocacy across vetted regional talent.",
     action: "Vetted GCC Creators",
   },
   {
     index: "07 // Scale",
-    title: "Performance Marketing",
-    desc: "Hyper-targeted paid amplification, custom lookalike audience clusters, and conversion-optimized ad funnels turning organic momentum into commercial revenue.",
+    title: "Social Media Advertising Agency Dubai",
+    desc: "Hyper-targeted paid social campaigns, lookalike audience testing, and conversion funnels turning attention into measurable pipeline.",
     action: "ROAS Optimization",
   },
   {
     index: "08 // Intel",
-    title: "Analytics & Reporting",
-    desc: "Executive dashboards tracking reach velocity, audience retention curves, sentiment share, and commercial attribution with clear month-over-month directives.",
+    title: "Analytics & Executive Reporting",
+    desc: "Clear dashboards tracking reach velocity, retention curves, and attribution crafted by one of the top social media marketing agencies Dubai hosts.",
     action: "Executive Briefings",
   },
 ];
@@ -177,7 +177,7 @@ export default function WhatsIncludedSection() {
                 </span>
               </h2>
               <p className={`${styles.sectionDescription} cap-editorial-anim`}>
-                We eliminate disjointed marketing silos. Every retainer operates as an integrated creative engine, marrying cultural storytelling with algorithmic precision across all leading platforms.
+                As an experienced social media marketing company Dubai brands trust, we unite in-house production with algorithmic discipline across every major platform.
               </p>
             </div>
 
