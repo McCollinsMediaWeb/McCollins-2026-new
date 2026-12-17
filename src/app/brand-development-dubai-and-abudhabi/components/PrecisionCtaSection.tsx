@@ -33,7 +33,7 @@ export default function PrecisionCtaSection() {
           Enquire Now.
         </h2>
         <p className={`${styles.precisionSubtitle} precision-anim`}>
-          Book a free strategy call and see how we&apos;d approach your brand.
+          Book a strategy call and see how we&apos;d approach your brand.
         </p>
         <div className="precision-anim">
           <CTAButton variant="dark" />

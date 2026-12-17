@@ -4,7 +4,7 @@ import React from "react";
 import styles from "./CTAButton.module.css";
 
 export const CTA_CONFIG = {
-  defaultText: "Get a Free Quote",
+  defaultText: "Get a Quote",
   defaultTarget: "#contact-form",
 } as const;
 
