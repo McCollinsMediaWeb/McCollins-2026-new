@@ -212,7 +212,7 @@ export default function HeroSection() {
               <div>
                 <div className={styles.benchmarkLabel}>
                   <span>PAGESPEED BENCHMARK</span>
-                  <span className={styles.benchmarkDivider}>//</span>
+                  <span className={styles.benchmarkDivider}>{"//"}</span>
                   <span style={{ color: "#ffffff" }}>CORE WEB VITALS</span>
                 </div>
                 <div className={styles.benchmarkMetrics}>

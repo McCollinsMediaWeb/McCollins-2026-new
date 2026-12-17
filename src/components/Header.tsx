@@ -147,7 +147,7 @@ export default function Header() {
             <Link href="/contact" className="cta-button">
               <span className="dot-indicator"></span>
               <span className="cta-text">
-                <span className="cta-text-inner" data-text="LET'S TALK">LET'S TALK</span>
+                <span className="cta-text-inner" data-text="LET'S TALK">LET&apos;S TALK</span>
               </span>
             </Link>
           )}
