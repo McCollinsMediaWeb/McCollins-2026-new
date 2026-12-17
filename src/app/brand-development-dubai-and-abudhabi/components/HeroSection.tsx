@@ -92,7 +92,6 @@ export default function HeroSection({ bookingUrl }: HeroSectionProps) {
               </svg>
               <span>+971 55 956 4135</span>
             </a>
-            <a className={styles.whatsappButton} href="https://wa.me/971559564135" target="_blank" rel="noopener noreferrer">WhatsApp</a>
           </div>
         </div>
 
