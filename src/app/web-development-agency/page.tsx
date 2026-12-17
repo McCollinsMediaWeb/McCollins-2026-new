@@ -7,7 +7,6 @@ import MarqueeSection from "./components/MarqueeSection";
 import WhatsIncludedSection from "./components/WhatsIncludedSection";
 import PillarsSection from "./components/PillarsSection";
 import TechStackSection from "./components/TechStackSection";
-import SelectedWorkSection from "./components/SelectedWorkSection";
 import FaqSection from "./components/FaqSection";
 import TechStackSectionNoAnimation from "./components/TechStackSectionNoAnimation";
 import WebsitesThatWorkSection from "./components/WebsitesThatWorkSection";
@@ -35,7 +34,6 @@ export default function SocialMediaWebsiteDevelopmentPage() {
       {/* <WebsitesThatWorkSection /> */}
       <TechStackSection />
       {/* <TechStackSectionNoAnimation /> */}
-      <SelectedWorkSection />
       <FaqSection />
     </main>
   );

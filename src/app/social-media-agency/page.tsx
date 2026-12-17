@@ -6,7 +6,6 @@ import HeroSection from "./components/HeroSection";
 import MarqueeSection from "./components/MarqueeSection";
 import WhatsIncludedSection from "./components/WhatsIncludedSection";
 import SocialMetricsMapSection from "./components/SocialMetricsMapSection";
-import SelectedWorkSection from "./components/SelectedWorkSection";
 import FaqSection from "./components/FaqSection";
 export const metadata: Metadata = {
   title: "Social Media Agency Dubai | McCollins Media",
@@ -28,7 +27,6 @@ export default function SocialMediaWebsiteDevelopmentPage() {
       <MarqueeSection />
       <WhatsIncludedSection />
       <SocialMetricsMapSection />
-      <SelectedWorkSection />
       <FaqSection />
     </main>
   );
