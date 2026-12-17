@@ -8,7 +8,7 @@ import WhatsIncludedSection from "./components/WhatsIncludedSection";
 import PillarsSection from "./components/PillarsSection";
 import TechStackSection from "./components/TechStackSection";
 import FaqSection from "./components/FaqSection";
-import PrecisionCtaSection from "./components/PrecisionCtaSection";
+import PrecisionDarkCtaSection from "../../components/PrecisionDarkCtaSection";
 import TechStackSectionNoAnimation from "./components/TechStackSectionNoAnimation";
 import WebsitesThatWorkSection from "./components/WebsitesThatWorkSection";
 import { SectionCtaBand } from "../../components/CTAButton";
@@ -151,7 +151,11 @@ export default function SocialMediaWebsiteDevelopmentPage() {
         highlights={WEB_ABU_DHABI_HIGHLIGHTS}
       />
       <FaqSection />
-      <PrecisionCtaSection />
+      <PrecisionDarkCtaSection
+        headline="ENGINEER YOUR PLATFORM"
+        headlineItalic="with our Dubai team."
+        description="Our senior web architects and full-stack developers in Dubai are ready to scope your digital platform."
+      />
     </main>
   );
 }

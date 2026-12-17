@@ -7,7 +7,7 @@ import MarqueeSection from "./components/MarqueeSection";
 import WhatsIncludedSection from "./components/WhatsIncludedSection";
 import SocialMetricsMapSection from "./components/SocialMetricsMapSection";
 import FaqSection from "./components/FaqSection";
-import PrecisionCtaSection from "./components/PrecisionCtaSection";
+import PrecisionDarkCtaSection from "../../components/PrecisionDarkCtaSection";
 import { SectionCtaBand } from "../../components/CTAButton";
 import {
   ServiceShowcaseSection,
@@ -145,7 +145,11 @@ export default function SocialMediaWebsiteDevelopmentPage() {
         highlights={SOCIAL_ABU_DHABI_HIGHLIGHTS}
       />
       <FaqSection />
-      <PrecisionCtaSection />
+      <PrecisionDarkCtaSection
+        headline="SCALE YOUR BRAND"
+        headlineItalic="across every social feed."
+        description="Our social media strategists and creative studio in Dubai are ready to scale your brand presence across the UAE."
+      />
     </main>
   );
 }
