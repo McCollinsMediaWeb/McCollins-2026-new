@@ -595,8 +595,8 @@
 
 /* PDF-matched Abu Dhabi landing page */
 .heroSection {
-  min-height: 980px;
-  padding: 170px 5% 90px;
+  min-height: auto;
+  padding: 120px 5% 76px;
   align-items: center;
   overflow: hidden;
 }
@@ -645,27 +645,31 @@
 .heroActions {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 34px;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
 }
 
 .heroCtaBtn {
-  min-width: 185px;
+  flex-shrink: 0;
 }
 
 .phoneButton,
 .whatsappButton {
-  min-width: 185px;
-  padding: 15px 22px;
+  padding: 15px 20px;
+  border-radius: 8px;
   color: #fff;
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-align: center;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  transition: all 0.25s ease;
+  white-space: nowrap;
 }
 
 .buttonIcon {
@@ -675,15 +679,31 @@
 }
 
 .phoneButton {
-  border: 1px solid rgba(255, 255, 255, .4);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.phoneButton:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
 }
 
 .whatsappButton {
-  background: #3158ff;
+  border: 1px solid rgba(37, 211, 102, 0.45);
+  background: rgba(37, 211, 102, 0.14);
+  color: #e9fdf0;
+}
+
+.whatsappButton:hover {
+  border-color: #25d366;
+  background: rgba(37, 211, 102, 0.24);
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 .heroRight {
-  margin-top: 90px;
+  margin-top: 0;
   justify-content: flex-end;
 }
 
