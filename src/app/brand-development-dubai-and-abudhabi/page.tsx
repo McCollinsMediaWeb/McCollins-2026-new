@@ -12,6 +12,7 @@ import SelectedWorkSection from "./components/SelectedWorkSection";
 import MasonrySection from "./components/MasonrySection";
 import FaqSection from "./components/FaqSection";
 import PrecisionCtaSection from "./components/PrecisionCtaSection";
+import { SectionCtaBand } from "../../components/CTAButton";
 
 export const metadata = {
   title: "Brand Development Company in Dubai & Abu Dhabi | McCollins Media",
@@ -31,11 +32,21 @@ export default function BrandDevelopmentDubaiAbuDhabiPage() {
       <HeroSection />
       <BrandsSection />
       <WhatIsIncludedSection />
+      <SectionCtaBand
+        theme="light"
+        heading="Ready to build a brand that leads in Dubai & Abu Dhabi?"
+        subheading="Speak with our brand strategists for positioning, identity systems, and rollout timelines."
+      />
       <FiveStepSection />
       <McCollinsEdgeSection />
       {/* <CardsSection /> */}
       <GifPlaceholder />
       <SelectedWorkSection />
+      <SectionCtaBand
+        theme="light"
+        heading="Want results like our featured regional brand transformations?"
+        subheading="Request a tailored brand development scope and project proposal for your team."
+      />
       <MasonrySection />
       <FaqSection />
       <PrecisionCtaSection />

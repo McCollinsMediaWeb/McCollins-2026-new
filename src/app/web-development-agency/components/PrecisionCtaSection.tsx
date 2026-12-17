@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useRef } from "react";
-import Link from "next/link";
 import styles from "../page.module.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
+import CTAButton from "../../../components/CTAButton";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -70,15 +70,10 @@ export default function PrecisionCtaSection() {
           </div>
 
           <div className={`${styles.ctaActionBtns} cta-content-anim`}>
-            <a href="#strategy-form" className={styles.ctaPrimaryBtn}>
-              <span>Request a Strategy Call</span>
-              <svg style={{ width: "16px", height: "16px" }} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                <path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
+            <CTAButton variant="primary" />
 
             <a
-              href="https://wa.me/971500000000"
+              href="https://wa.me/971559564135"
               target="_blank"
               rel="noopener noreferrer"
               className={styles.ctaSecondaryBtn}

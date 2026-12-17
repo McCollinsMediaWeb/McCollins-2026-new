@@ -9,6 +9,7 @@ import McCollinsEdgeSection from "../brand-development-dubai-and-abudhabi/compon
 import SelectedWorkSection from "../brand-development-dubai-and-abudhabi/components/SelectedWorkSection";
 import FaqSection from "../brand-development-dubai-and-abudhabi/components/FaqSection";
 import PrecisionCtaSection from "../brand-development-dubai-and-abudhabi/components/PrecisionCtaSection";
+import { SectionCtaBand } from "../../components/CTAButton";
 
 const BOOKING_URL = "https://calendar.app.google/fDDFuq6of1BqucZf6";
 
@@ -32,9 +33,19 @@ export default function BrandDevelopmentBookNowPage() {
       <HeroSection bookingUrl={BOOKING_URL} />
       <BrandsSection />
       <WhatIsIncludedSection />
+      <SectionCtaBand
+        theme="light"
+        heading="Ready to build a brand that leads in Dubai & Abu Dhabi?"
+        subheading="Speak with our brand strategists for positioning, identity systems, and rollout timelines."
+      />
       <FiveStepSection />
       <McCollinsEdgeSection />
       <SelectedWorkSection />
+      <SectionCtaBand
+        theme="light"
+        heading="Want results like our featured regional brand transformations?"
+        subheading="Request a tailored brand development scope and project proposal for your team."
+      />
       <FaqSection />
       <PrecisionCtaSection />
     </main>

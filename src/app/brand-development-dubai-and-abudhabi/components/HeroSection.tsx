@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Image from "next/image";
 import styles from "../page.module.css";
 import RecaptchaCheckbox, { getRecaptchaResponse } from "@/components/RecaptchaCheckbox";
+import CTAButton from "@/components/CTAButton";
 
 type HeroSectionProps = { bookingUrl?: string };
 
@@ -72,6 +73,7 @@ export default function HeroSection({ bookingUrl }: HeroSectionProps) {
             bilingual identity and practical guidelines for digital, print and physical spaces.
           </p>
           <div className={styles.heroActions}>
+            <CTAButton variant="primary" className={styles.heroCtaBtn} />
             <a className={styles.phoneButton} href="tel:+971559564135">
               <svg
                 xmlns="http://www.w3.org/2000/svg"

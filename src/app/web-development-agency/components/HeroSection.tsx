@@ -5,6 +5,7 @@ import styles from "../page.module.css";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import RecaptchaCheckbox, { getRecaptchaResponse } from "@/components/RecaptchaCheckbox";
+import CTAButton from "@/components/CTAButton";
 
 export default function HeroSection() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -175,6 +176,10 @@ export default function HeroSection() {
           <p className={`${styles.heroDescription} hero-desc`}>
             McCollins Media designs and develops high-performance digital platforms, enterprise web apps, headless e-commerce, and bespoke digital experiences that load in milliseconds, convert high-value regional prospects, and establish undeniable market authority.
           </p>
+
+          <div className="hero-desc" style={{ marginTop: "24px", marginBottom: "8px" }}>
+            <CTAButton variant="primary" />
+          </div>
 
           {/* Trust Anchors */}
           <div className={styles.trustAnchors}>

@@ -8,8 +8,10 @@ import WhatsIncludedSection from "./components/WhatsIncludedSection";
 import PillarsSection from "./components/PillarsSection";
 import TechStackSection from "./components/TechStackSection";
 import FaqSection from "./components/FaqSection";
+import PrecisionCtaSection from "./components/PrecisionCtaSection";
 import TechStackSectionNoAnimation from "./components/TechStackSectionNoAnimation";
 import WebsitesThatWorkSection from "./components/WebsitesThatWorkSection";
+import { SectionCtaBand } from "../../components/CTAButton";
 
 export const metadata: Metadata = {
   title: "Enterprise Web & App Engineering | McCollins Media",
@@ -30,11 +32,22 @@ export default function SocialMediaWebsiteDevelopmentPage() {
       <HeroSection />
       <MarqueeSection />
       <WhatsIncludedSection />
+      <SectionCtaBand
+        theme="dark"
+        heading="Planning a high-converting website or custom web platform?"
+        subheading="Request a technical discovery session and project estimate tailored to your business goals."
+      />
       <PillarsSection />
       {/* <WebsitesThatWorkSection /> */}
       <TechStackSection />
+      <SectionCtaBand
+        theme="dark"
+        heading="Build on enterprise-grade web architecture with proven Core Web Vitals."
+        subheading="Get a custom scope, delivery timeline, and transparent quote from our Dubai engineering team."
+      />
       {/* <TechStackSectionNoAnimation /> */}
       <FaqSection />
+      <PrecisionCtaSection />
     </main>
   );
 }
