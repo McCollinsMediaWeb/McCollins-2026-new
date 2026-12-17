@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import Link from "next/link";
 import styles from "./Footer.module.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -140,65 +139,25 @@ export default function Footer() {
 
   const navLinksList = (
     <ul className={styles.linksList}>
-      <li><Link href="/">Home</Link></li>
-      <li><Link href="/works">Work</Link></li>
-      <li><Link href="/about">About</Link></li>
-      <li><Link href="/services">Services</Link></li>
-      <li><Link href="/industry">Expertise</Link></li>
-      <li><Link href="/blog">Blog</Link></li>
+      <li><span>Home</span></li>
+      <li><span>Work</span></li>
+      <li><span>About</span></li>
+      <li><span>Services</span></li>
+      <li><span>Expertise</span></li>
+      <li><span>Blog</span></li>
       {!isLanding && (
-        <li><Link href="/contact">Contact</Link></li>
+        <li><span>Contact</span></li>
       )}
     </ul>
   );
 
   const socialLinksList = (
     <ul className={styles.linksList}>
-      <li>
-        <a href="https://www.instagram.com/mccollinsmedia/?hl=en" target="_blank" rel="noopener noreferrer">
-          Instagram
-          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.linkedin.com/company/mccollins-media/" target="_blank" rel="noopener noreferrer">
-          LinkedIn
-          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.facebook.com/mccollinsmedia/" target="_blank" rel="noopener noreferrer">
-          Facebook
-          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.tiktok.com/mccollinsmedia" target="_blank" rel="noopener noreferrer">
-          Tiktok
-          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </li>
-      <li>
-        <a href="https://www.x.com/@mccollinsmedia" target="_blank" rel="noopener noreferrer">
-          X
-          <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-            <line x1="7" y1="17" x2="17" y2="7"></line>
-            <polyline points="7 7 17 7 17 17"></polyline>
-          </svg>
-        </a>
-      </li>
+      <li><span>Instagram</span></li>
+      <li><span>LinkedIn</span></li>
+      <li><span>Facebook</span></li>
+      <li><span>Tiktok</span></li>
+      <li><span>X</span></li>
     </ul>
   );
 
@@ -206,8 +165,8 @@ export default function Footer() {
     <div className={styles.middleLeft}>
       <div className={styles.contactInfo}>
         <p>Get in Touch:</p>
-        <p><a href="mailto:info@mccollinsmedia.com">info@mccollinsmedia.com</a></p>
-        <p><a href="tel:+971559564135">+971 55 956 4135</a></p>
+        <p><span>info@mccollinsmedia.com</span></p>
+        <p><span>+971 55 956 4135</span></p>
       </div>
       <div className={styles.newsletter}>
         <p>Sign up for our newsletter</p>
@@ -246,9 +205,9 @@ export default function Footer() {
         <p>Dubai Media City, Dubai</p>
       </div>
       <div className={styles.legal}>
-        <p><Link href="/privacy-policy">Privacy Policy</Link></p>
-        <p><Link href="/cookies-policy">Cookies Policy</Link></p>
-        <p><Link href="/terms-conditions">Terms of Use</Link></p>
+        <p><span>Privacy Policy</span></p>
+        <p><span>Cookies Policy</span></p>
+        <p><span>Terms of Use</span></p>
         <p>© 2013–2026</p>
       </div>
     </div>
@@ -296,61 +255,31 @@ export default function Footer() {
           <div className={styles.mobileGrid}>
             {/* Left Column: Navigation Links */}
             <div className={styles.mobileNavLinks}>
-              <Link href="/">Home</Link>
-              <Link href="/works">Work</Link>
-              <Link href="/about">About</Link>
-              <Link href="/services">Services</Link>
-              <Link href="/industry">Expertise</Link>
-              <Link href="/blog">Blog</Link>
-              {!isLanding && <Link href="/contact">Contact</Link>}
+              <span>Home</span>
+              <span>Work</span>
+              <span>About</span>
+              <span>Services</span>
+              <span>Expertise</span>
+              <span>Blog</span>
+              {!isLanding && <span>Contact</span>}
             </div>
 
             {/* Right Column: Details & Socials */}
             <div className={styles.mobileDetailsCol}>
               {/* Social Links */}
               <div className={styles.mobileSocials}>
-                <a href="https://www.instagram.com/mccollinsmedia/?hl=en" target="_blank" rel="noopener noreferrer">
-                  Instagram
-                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-                <a href="https://www.linkedin.com/company/mccollins-media/" target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-                <a href="https://www.facebook.com/mccollinsmedia/" target="_blank" rel="noopener noreferrer">
-                  Facebook
-                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-                <a href="https://www.tiktok.com/mccollinsmedia" target="_blank" rel="noopener noreferrer">
-                  Tiktok
-                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
-                <a href="https://www.x.com/@mccollinsmedia" target="_blank" rel="noopener noreferrer">
-                  X
-                  <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </a>
+                <span>Instagram</span>
+                <span>LinkedIn</span>
+                <span>Facebook</span>
+                <span>Tiktok</span>
+                <span>X</span>
               </div>
 
               {/* Contact */}
               <div className={styles.mobileNewBusiness}>
                 <span>Get in Touch:</span>
-                <a href="mailto:info@mccollinsmedia.com">info@mccollinsmedia.com</a>
-                <a href="tel:+971559564135">+971 55 956 4135</a>
+                <span>info@mccollinsmedia.com</span>
+                <span>+971 55 956 4135</span>
               </div>
 
               {/* Address & Copyright */}

@@ -71,7 +71,8 @@
   gap: 12px;
 }
 
-.linksList a {
+.linksList a,
+.linksList span {
   color: #ffffff;
   text-decoration: none;
   font-size: 14px;
@@ -124,7 +125,8 @@
   line-height: 1.5;
 }
 
-.contactInfo a, .legal a {
+.contactInfo a, .legal a,
+.contactInfo span, .legal span {
   color: #ffffff;
   text-decoration: none;
 }
@@ -311,7 +313,8 @@
     gap: 16px;
   }
   
-  .mobileNavLinks a {
+  .mobileNavLinks a,
+  .mobileNavLinks span {
     color: #ffffff;
     text-decoration: none;
     font-family: var(--font-delight), sans-serif;
@@ -333,7 +336,8 @@
     gap: 10px;
   }
   
-  .mobileSocials a {
+  .mobileSocials a,
+  .mobileSocials span {
     color: #ffffff;
     text-decoration: none;
     font-family: var(--font-delight), sans-serif;
@@ -445,10 +449,12 @@
   }
 
   .landingFooter .mobileNavLinks { gap: 11px; }
-  .landingFooter .mobileNavLinks a { font-size: 27px; line-height: 1; }
+  .landingFooter .mobileNavLinks a,
+  .landingFooter .mobileNavLinks span { font-size: 27px; line-height: 1; }
   .landingFooter .mobileDetailsCol { gap: 24px; }
   .landingFooter .mobileSocials { gap: 8px; }
-  .landingFooter .mobileSocials a { font-size: 12px; }
+  .landingFooter .mobileSocials a,
+  .landingFooter .mobileSocials span { font-size: 12px; }
   .landingFooter .mobileNewBusiness { font-size: 11px; }
   .landingFooter .mobileAddress { font-size: 10px; }
   .landingFooter .mobileNewsletter { margin-top: 0; gap: 12px; }
