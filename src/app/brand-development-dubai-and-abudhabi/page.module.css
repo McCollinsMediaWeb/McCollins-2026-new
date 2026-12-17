@@ -728,10 +728,10 @@
 }
 
 .glassGraphicWrapper {
-  width: 540px;
-  height: 430px;
-  right: -60px;
-  bottom: -170px;
+  width: 680px;
+  height: 545px;
+  right: -70px;
+  bottom: -175px;
 }
 
 .brandsSection {
@@ -1615,10 +1615,10 @@
   }
 
   .glassGraphicWrapper {
-    width: 380px;
-    height: 380px;
+    width: 420px;
+    height: 420px;
     right: -30px;
-    bottom: -110px;
+    bottom: -90px;
   }
 
   .cardsGrid {
