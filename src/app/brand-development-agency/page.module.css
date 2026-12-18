@@ -799,14 +799,14 @@
 .ascensionSection {
   width: 100%;
   max-width: 100%;
-  padding: 100px 0 100px;
+  padding: 76px 0 44px;
   overflow: hidden;
   background-color: #ffffff;
 }
 
 .ascensionHeader {
   max-width: 1720px;
-  margin: 0 auto 80px;
+  margin: 0 auto 52px;
   padding: 0 5%;
   font-size: 48px;
 }
@@ -816,7 +816,7 @@
   align-items: flex-start;
   justify-content: flex-start;
   gap: 30px;
-  padding: 0 5% 40px;
+  padding: 0 5% 16px;
   width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -851,7 +851,7 @@
 }
 
 .edgeSection {
-  padding: 100px 5%;
+  padding: 64px 5% 84px;
 }
 
 .edgeContainer {
@@ -2251,14 +2251,14 @@
 .ascensionSection {
   width: 100%;
   max-width: 100%;
-  padding: 100px 0 100px;
+  padding: 76px 0 44px;
   overflow: hidden;
   background-color: #ffffff;
 }
 
 .ascensionHeader {
   max-width: 1720px;
-  margin: 0 auto 80px;
+  margin: 0 auto 52px;
   padding: 0 5%;
   font-size: 48px;
 }
@@ -2268,7 +2268,7 @@
   align-items: flex-start;
   justify-content: flex-start;
   gap: 30px;
-  padding: 0 5% 40px;
+  padding: 0 5% 16px;
   width: 100%;
   overflow-x: auto;
   scrollbar-width: none;
@@ -2303,7 +2303,7 @@
 }
 
 .edgeSection {
-  padding: 100px 5%;
+  padding: 64px 5% 84px;
 }
 
 .edgeContainer {
@@ -3321,9 +3321,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.84);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.86);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3356,8 +3354,7 @@
   height: 40px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(12, 12, 16, 0.78);
-  backdrop-filter: blur(6px);
+  background: rgba(12, 12, 16, 0.85);
   color: #ffffff;
   display: inline-flex;
   align-items: center;

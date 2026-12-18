@@ -143,9 +143,7 @@ export default function SelectedWorkSection() {
       if (e.key === "Escape") setSelectedWork(null);
     };
     const prevBodyOverflow = document.body.style.overflow;
-    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
-    document.documentElement.style.overflow = "hidden";
     const lenis = (
       window as unknown as { lenis?: { stop: () => void; start: () => void } }
     ).lenis;
@@ -153,7 +151,6 @@ export default function SelectedWorkSection() {
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevBodyOverflow;
-      document.documentElement.style.overflow = prevHtmlOverflow;
       lenis?.start();
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -393,7 +390,13 @@ export default function SelectedWorkSection() {
               <div className={styles.caseModalFooter}>
                 <CTAButton
                   variant="primary"
-                  onClick={() => setSelectedWork(null)}
+                  onClick={() => {
+                    const lenis = (
+                      window as unknown as { lenis?: { start: () => void } }
+                    ).lenis;
+                    lenis?.start();
+                    setSelectedWork(null);
+                  }}
                 />
               </div>
             </div>
