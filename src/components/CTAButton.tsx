@@ -111,7 +111,7 @@ export function SectionCtaBand({
           <CTAButton
             text={text}
             href={href}
-            variant={isLight ? "dark" : "primary"}
+            variant="primary"
           />
         </div>
       </div>

@@ -68,6 +68,14 @@
   align-items: start;
 }
 
+.regionalIntroCol {
+  min-width: 0;
+}
+
+.regionalSliderWrap {
+  min-width: 0;
+}
+
 .regionalGrid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -127,6 +135,10 @@
   opacity: 0.78;
 }
 
+.mobileSliderBar {
+  display: none;
+}
+
 @media (max-width: 1024px) {
   .servicesGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -138,13 +150,108 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
   .section {
-    padding: 64px 16px;
+    padding: 56px 16px;
+  }
+
+  .headerBlock {
+    margin-bottom: 24px;
   }
 
   .servicesGrid,
   .regionalGrid {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 14px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .servicesGrid::-webkit-scrollbar,
+  .regionalGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .servicesGrid > .card,
+  .regionalGrid > .card {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .mobileSliderBar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .mobileArrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sliderArrowBtn {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mobileBarDark .sliderArrowBtn {
+    background: #18181c;
+    border: 1px solid #2e2e36;
+    color: #ffffff;
+  }
+
+  .mobileBarLight .sliderArrowBtn {
+    background: #f4f3ef;
+    border: 1px solid rgba(18, 18, 20, 0.14);
+    color: #121214;
+  }
+
+  .sliderArrowBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .mobileDots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .mobileDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mobileBarDark .mobileDot {
+    background: #33333d;
+  }
+
+  .mobileBarLight .mobileDot {
+    background: rgba(18, 18, 20, 0.2);
+  }
+
+  .mobileDotActive {
+    width: 20px;
+    background: #3452ff !important;
   }
 }

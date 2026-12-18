@@ -36,7 +36,7 @@ export default function PrecisionCtaSection() {
           Book a strategy call and see how we&apos;d approach your brand.
         </p>
         <div className="precision-anim">
-          <CTAButton variant="dark" />
+          <CTAButton variant="primary" />
         </div>
       </div>
     </section>

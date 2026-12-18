@@ -66,27 +66,30 @@
 }
 
 .headerPill {
-  background-color: #ffffff;
-  color: #0b0b0b;
+  background-color: #3452ff;
+  color: #ffffff;
   padding: 11px 22px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.06em;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  border: 1px solid #3452ff;
+  box-shadow: 0 4px 18px rgba(52, 82, 255, 0.38);
 }
 
 .headerPill:hover {
-  background-color: #3452ff;
+  background-color: #2563eb;
+  border-color: #2563eb;
   color: #ffffff;
   transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(52, 82, 255, 0.5);
 }
 
 .dotIndicator {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background-color: #3452ff;
+  background-color: #ffffff;
   transition: background-color 0.2s ease;
 }
 

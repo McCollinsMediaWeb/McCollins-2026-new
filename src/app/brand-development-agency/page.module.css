@@ -3210,3 +3210,283 @@
     font-size: clamp(28px, 9vw, 34px);
   }
 }
+
+/* ==========================================
+   Selected Work Button Cards, Mobile Slider & Pop-Up Modal
+   ========================================== */
+.seeAllWorkHint {
+  font-family: var(--font-delight), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.workCardButton {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+}
+
+.workMobileNav {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .selectedWorkGrid {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 14px !important;
+    padding-bottom: 6px;
+  }
+
+  .selectedWorkGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .selectedWorkGrid > .workCard {
+    flex: 0 0 85%;
+    min-width: 85%;
+    scroll-snap-align: start;
+  }
+
+  .workMobileNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+    gap: 12px;
+  }
+
+  .workMobileArrows {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .workArrowBtn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .workArrowBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .workMobileDots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .workDot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    border: none;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.28);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .workDotActive {
+    width: 20px;
+    background: #3452ff;
+  }
+}
+
+.caseModalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.caseModalContent {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #121216;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.85);
+  color: #ffffff;
+}
+
+.caseModalClose {
+  position: sticky;
+  top: 14px;
+  float: right;
+  margin: 14px 14px 0 0;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(12, 12, 16, 0.88);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.caseModalClose:hover {
+  background: #3452ff;
+  border-color: #3452ff;
+}
+
+.caseModalHero {
+  position: relative;
+  width: 100%;
+  height: 260px;
+  background: #0b0b0e;
+  overflow: hidden;
+  border-top-left-radius: 18px;
+  border-top-right-radius: 18px;
+}
+
+.caseModalImage {
+  object-fit: cover;
+}
+
+.caseModalBody {
+  padding: 28px 32px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.caseModalKicker {
+  font-family: var(--font-delight), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #93a8ff;
+}
+
+.caseModalTitle {
+  font-family: var(--font-delight), sans-serif;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  margin: 0;
+  color: #ffffff;
+}
+
+.caseModalSummary {
+  font-family: var(--font-delight), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #e4e4e7;
+  margin: 0;
+}
+
+.caseModalDetails {
+  font-family: var(--font-delight), sans-serif;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+.caseModalMetrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin-top: 6px;
+}
+
+.caseModalMetricCard {
+  background: #1a1a20;
+  border: 1px solid #2a2a33;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.caseModalMetricValue {
+  font-family: var(--font-delight), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.caseModalMetricLabel {
+  font-family: var(--font-delight), sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+  margin-top: 4px;
+}
+
+.caseModalDeliverables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.caseModalTag {
+  font-family: var(--font-delight), sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(52, 82, 255, 0.14);
+  border: 1px solid rgba(52, 82, 255, 0.35);
+  color: #c7d2fe;
+}
+
+.caseModalFooter {
+  margin-top: 12px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+@media (max-width: 640px) {
+  .caseModalHero {
+    height: 190px;
+  }
+
+  .caseModalBody {
+    padding: 20px 18px 24px;
+  }
+}

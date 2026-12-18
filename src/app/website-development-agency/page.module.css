@@ -704,6 +704,15 @@ textarea.inputField {
   border: 1px solid #2a2a2a;
 }
 
+.bentoContainer {
+  min-width: 0;
+  width: 100%;
+}
+
+.mobileCarouselNav {
+  display: none;
+}
+
 .bentoGrid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1689,8 +1698,90 @@ textarea.inputField {
     padding: 24px 18px;
   }
 
+  .bentoContainer {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
   .bentoGrid {
-    grid-template-columns: 1fr;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    gap: 14px;
+    padding: 6px 2px 16px;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .bentoGrid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bentoCell {
+    flex: 0 0 85%;
+    width: 85%;
+    min-width: 85%;
+    max-width: 85%;
+    box-sizing: border-box;
+    scroll-snap-align: start;
+    border-radius: 14px;
+    border: 1px solid #262626;
+    background-color: #121214;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    padding: 24px 20px;
+  }
+
+  .mobileCarouselNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+    padding: 0 4px;
+  }
+
+  .mobileSwipeHint {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #71717a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mobileDots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mobileDot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    border: none;
+    padding: 0;
+    background: #27272a;
+    transition: all 0.25s ease;
+    cursor: pointer;
+  }
+
+  .mobileDotActive {
+    width: 18px;
+    border-radius: 9999px;
+    background: #3452ff;
   }
 
   .inputRowTwo {

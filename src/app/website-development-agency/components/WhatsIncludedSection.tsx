@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import styles from "../page.module.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -72,6 +72,32 @@ const SCOPE_PILLS = [
 
 export default function WhatsIncludedSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const handleScroll = () => {
+    if (!gridRef.current) return;
+    const container = gridRef.current;
+    const item = container.firstElementChild as HTMLElement | null;
+    const itemWidth = item ? item.offsetWidth + 14 : 280;
+    const index = Math.round(container.scrollLeft / itemWidth);
+    setActiveIndex(Math.min(Math.max(index, 0), CAPABILITIES.length - 1));
+  };
+
+  const scrollToIndex = (index: number) => {
+    if (!gridRef.current) return;
+    const container = gridRef.current;
+    const clamped = Math.min(Math.max(index, 0), CAPABILITIES.length - 1);
+    const card = container.children[clamped] as HTMLElement | undefined;
+    if (card) {
+      const paddingLeft = parseFloat(getComputedStyle(container).paddingLeft) || 0;
+      container.scrollTo({
+        left: card.offsetLeft - paddingLeft,
+        behavior: "smooth",
+      });
+      setActiveIndex(clamped);
+    }
+  };
 
   useGSAP(
     () => {
@@ -136,23 +162,49 @@ export default function WhatsIncludedSection() {
             </div>
           </div>
 
-          {/* Right 2x4 Bento Grid Matrix */}
-          <div className={styles.bentoGrid}>
-            {CAPABILITIES.map((cap) => (
-              <div key={cap.index} className={`${styles.bentoCell} bento-cell-anim`}>
-                <div className={styles.bentoCellContent}>
-                  <span className={styles.bentoIndex}>{cap.index}</span>
-                  <h3 className={styles.bentoTitle}>{cap.title}</h3>
-                  <p className={styles.bentoDesc}>{cap.desc}</p>
+          {/* Right 2x4 Bento Grid Matrix / Mobile Slider */}
+          <div className={styles.bentoContainer}>
+            <div
+              ref={gridRef}
+              className={styles.bentoGrid}
+              onScroll={handleScroll}
+            >
+              {CAPABILITIES.map((cap) => (
+                <div key={cap.index} className={`${styles.bentoCell} bento-cell-anim`}>
+                  <div className={styles.bentoCellContent}>
+                    <span className={styles.bentoIndex}>{cap.index}</span>
+                    <h3 className={styles.bentoTitle}>{cap.title}</h3>
+                    <p className={styles.bentoDesc}>{cap.desc}</p>
+                  </div>
+                  <div className={styles.bentoFooter}>
+                    <span>{cap.action}</span>
+                    <svg className={styles.bentoArrowSvg} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
                 </div>
-                <div className={styles.bentoFooter}>
-                  <span>{cap.action}</span>
-                  <svg className={styles.bentoArrowSvg} fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                    <path d="M7 17L17 7M17 7H7M17 7V17" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                </div>
+              ))}
+            </div>
+
+            <div className={styles.mobileCarouselNav}>
+              <span className={styles.mobileSwipeHint}>
+                <span>Swipe to explore</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <div className={styles.mobileDots}>
+                {CAPABILITIES.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    aria-label={`Go to slide ${i + 1}`}
+                    className={`${styles.mobileDot} ${activeIndex === i ? styles.mobileDotActive : ""}`}
+                    onClick={() => scrollToIndex(i)}
+                  />
+                ))}
               </div>
-            ))}
+            </div>
           </div>
         </div>
       </div>

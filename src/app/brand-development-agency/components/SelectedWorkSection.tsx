@@ -1,50 +1,106 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import styles from "../page.module.css";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import CTAButton from "../../../components/CTAButton";
 
-const WORKS = [
+interface CaseStudyItem {
+  title: string;
+  subtitle: string;
+  image: string;
+  summary: string;
+  deliverables: string[];
+  metrics: { value: string; label: string }[];
+  details: string;
+}
+
+const WORKS: CaseStudyItem[] = [
   {
     title: "Pioneer",
     subtitle: "Brand Identity · Electronics",
     image: "/works/pioneer-new.png",
-    link: "/case-study/pioneer",
+    summary:
+      "Engineering organic discoverability — a regional digital infrastructure built for the long compound.",
+    deliverables: [
+      "Web Design & Development",
+      "Technical SEO & GEO",
+      "Structured Schema",
+      "Core Web Vitals",
+      "Analytics & Maintenance",
+    ],
+    metrics: [
+      { value: "+212%", label: "Organic Sessions YoY" },
+      { value: "Top 3", label: "SERP Category Terms" },
+      { value: "99.9%", label: "Production Uptime" },
+      { value: "94", label: "Lighthouse Score" },
+    ],
+    details:
+      "McCollins Media partnered with Pioneer Audio to create a refined digital experience for the Middle East market, strengthening brand presence, simplifying product discovery, and delivering a cleaner online journey across the region.",
   },
   {
     title: "VOSS",
     subtitle: "Brand Development · F&B",
     image: "/works/53e7fd625b0b794ee51a59918952d03afce9746d.jpg",
-    link: "/case-study/voss",
+    summary:
+      "A mobile-first luxury commerce experience designed to make product discovery faster, cleaner, and more refined.",
+    deliverables: [
+      "Luxury UX & Brand Direction",
+      "Shopify Development",
+      "Headless & CRO",
+      "Multi-Rail Checkout",
+    ],
+    metrics: [
+      { value: "100%", label: "Bespoke Shopify Build" },
+      { value: "4+", label: "Payment Rails Integrated" },
+      { value: "<1.4s", label: "Time-to-Interactive" },
+      { value: "96", label: "Lighthouse Score" },
+    ],
+    details:
+      "McCollins Media crafted a premium mobile-first commerce experience focused on editorial elegance, effortless product browsing, and frictionless checkout across mobile devices.",
   },
   {
     title: "Mapei",
     subtitle: "Brand Positioning · Construction",
     image: "/works/de029bcf0b4f13aabbc47e1305b70c7793a2d545.webp",
-    link: "/case-study/mapei",
+    summary:
+      "Engineering B2B authority on Meta & LinkedIn for a specialist technical and specifier audience.",
+    deliverables: [
+      "Brand Positioning",
+      "Guidelines & Visual Identity",
+      "Photography & Video",
+      "Social & Community",
+      "Web Experience",
+    ],
+    metrics: [
+      { value: "0 → Launch", label: "Channels Built from Zero" },
+      { value: "2", label: "Primary Platforms" },
+      { value: "+680%", label: "Audience Growth" },
+    ],
+    details:
+      "From foundational brand positioning and bilingual visual guidelines to channel launch and ongoing B2B content production, we positioned Mapei as a category leader for regional architects and specifiers.",
   },
-  // {
-  //   title: "Cleaning Superstore",
-  //   subtitle: "Brand Development · Retail",
-  //   image: "/brand-development-dubai-and-abudhabi/cleaning-superstore.jpg",
-  //   link: "/case-study/cleaning-superstore",
-  // },
-
-  // {
-  //   title: "Dubai International Hotel",
-  //   subtitle: "Brand Development · Hotel",
-  //   image: "/dxb/144c3fd5e33f3f0eebecf10c48732aa24231bead.webp",
-  //   link: "/case-study/dxb-hotel",
-  // },
-
   {
     title: "Better Life",
     subtitle: "Brand Development · Home Appliances",
     image: "/better-life/a319f6d7a7333d6a314c89c134e6b0ac3ed2bf75.jpg",
-    link: "/case-study/better-life",
+    summary:
+      "Connecting paid media, marketing automation, and customer retention into one scalable UAE ecommerce ecosystem.",
+    deliverables: [
+      "Brand & Campaign Creative",
+      "Paid Media Strategy",
+      "Marketing Automation",
+      "Customer Retention",
+    ],
+    metrics: [
+      { value: "360°", label: "Connected Funnel" },
+      { value: "ROAS", label: "Conversion-Focused Media" },
+      { value: "UAE", label: "Full-Market Reach" },
+    ],
+    details:
+      "Representing leading appliance brands including SMEG and Siemens, Better Life partnered with McCollins Media to unify brand storytelling, seasonal campaigns, paid acquisition, and automated repeat-purchase flows across Dubai and the UAE.",
   },
 ];
 
@@ -77,6 +133,43 @@ const AWARDS = [
 
 export default function SelectedWorkSection() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const workGridRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [selectedWork, setSelectedWork] = useState<CaseStudyItem | null>(null);
+
+  useEffect(() => {
+    if (!selectedWork) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedWork(null);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selectedWork]);
+
+  const handleWorkScroll = () => {
+    const el = workGridRef.current;
+    if (!el) return;
+    const first = el.firstElementChild as HTMLElement | null;
+    const step = first ? first.offsetWidth + 14 : 300;
+    const idx = Math.round(el.scrollLeft / step);
+    setActiveSlide(Math.min(Math.max(idx, 0), WORKS.length - 1));
+  };
+
+  const scrollToSlide = (index: number) => {
+    const el = workGridRef.current;
+    if (!el) return;
+    const clamped = Math.min(Math.max(index, 0), WORKS.length - 1);
+    const target = el.children[clamped] as HTMLElement | undefined;
+    if (target) {
+      el.scrollTo({ left: target.offsetLeft - el.offsetLeft, behavior: "smooth" });
+      setActiveSlide(clamped);
+    }
+  };
 
   useGSAP(() => {
     gsap.from(".work-card-anim", {
@@ -115,20 +208,25 @@ export default function SelectedWorkSection() {
               BRANDS WE&apos;VE BUILT AND <span className={styles.selectedWorkItalic}>Rebuilt.</span>
             </h2>
           </div>
-          <Link href="/works" className={styles.seeAllWorkLink}>
-            SEE ALL WORK &rarr;
-          </Link>
+          <span className={styles.seeAllWorkHint}>
+            CLICK ANY CASE STUDY TO VIEW DETAILS
+          </span>
         </div>
 
-        {/* Grid */}
-        <div className={styles.selectedWorkGrid}>
+        {/* Portfolio Grid / Mobile Slider */}
+        <div
+          ref={workGridRef}
+          onScroll={handleWorkScroll}
+          className={styles.selectedWorkGrid}
+        >
           {WORKS.map((work, idx) => {
             const isBetterLife = work.title === "Better Life";
             return (
-              <Link
+              <button
                 key={idx}
-                href={work.link}
-                className={`${styles.workCard} ${isBetterLife ? styles.betterLifeCard : ""} work-card-anim`}
+                type="button"
+                onClick={() => setSelectedWork(work)}
+                className={`${styles.workCard} ${styles.workCardButton} ${isBetterLife ? styles.betterLifeCard : ""} work-card-anim`}
               >
                 <div className={styles.workImageWrapper}>
                   <Image
@@ -148,9 +246,48 @@ export default function SelectedWorkSection() {
                     {work.subtitle}
                   </p>
                 </div>
-              </Link>
+              </button>
             );
           })}
+        </div>
+
+        {/* Mobile Slider Controls */}
+        <div className={styles.workMobileNav}>
+          <div className={styles.workMobileArrows}>
+            <button
+              type="button"
+              className={styles.workArrowBtn}
+              onClick={() => scrollToSlide(activeSlide - 1)}
+              disabled={activeSlide === 0}
+              aria-label="Previous case study"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M15 18l-6-6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              className={styles.workArrowBtn}
+              onClick={() => scrollToSlide(activeSlide + 1)}
+              disabled={activeSlide >= WORKS.length - 1}
+              aria-label="Next case study"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
+          <div className={styles.workMobileDots}>
+            {WORKS.map((w, i) => (
+              <button
+                key={w.title}
+                type="button"
+                aria-label={`View ${w.title} slide`}
+                className={`${styles.workDot} ${activeSlide === i ? styles.workDotActive : ""}`}
+                onClick={() => scrollToSlide(i)}
+              />
+            ))}
+          </div>
         </div>
 
         {/* Agency Recognition / Awards Section */}
@@ -161,17 +298,6 @@ export default function SelectedWorkSection() {
               AWARDS &amp; <span className={styles.selectedWorkItalic}>Recognition.</span>
             </h3>
           </div>
-
-          {/* <div className={styles.awardsInfoRow}>
-            <div className={styles.awardsInfoLeft}>
-              RECOGNITION THAT<br />REFLECTS THE WORK
-            </div>
-            <div className={styles.awardsInfoRight}>
-              1) BEST SOCIAL MEDIA CAMPAIGN - GOVERNMENT<br />
-              2) SME STARS OF BUSINESS AWARD<br />
-              3) BEST SOCIAL MEDIA STRATEGY - GOVERNMENT
-            </div>
-          </div> */}
 
           <div className={`${styles.awardsGrid} awards-trigger`}>
             {AWARDS.map((award, index) => (
@@ -184,7 +310,6 @@ export default function SelectedWorkSection() {
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className={styles.awardImage}
                   />
-                  {/* <span className={styles.awardYearBadge}>{award.year}</span> */}
                 </div>
                 <h4 className={styles.awardTitle}>{award.title}</h4>
                 <div className={styles.awardDetails}>
@@ -196,6 +321,76 @@ export default function SelectedWorkSection() {
           </div>
         </div>
       </div>
+
+      {/* Case Study Pop-Up Modal */}
+      {selectedWork && (
+        <div
+          className={styles.caseModalBackdrop}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-modal-title"
+          onClick={() => setSelectedWork(null)}
+        >
+          <div
+            className={styles.caseModalContent}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className={styles.caseModalClose}
+              onClick={() => setSelectedWork(null)}
+              aria-label="Close case study"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+
+            <div className={styles.caseModalHero}>
+              <Image
+                src={selectedWork.image}
+                alt={`${selectedWork.title} — ${selectedWork.subtitle}`}
+                fill
+                sizes="(max-width: 768px) 95vw, 760px"
+                className={styles.caseModalImage}
+              />
+            </div>
+
+            <div className={styles.caseModalBody}>
+              <span className={styles.caseModalKicker}>{selectedWork.subtitle}</span>
+              <h3 id="case-study-modal-title" className={styles.caseModalTitle}>
+                {selectedWork.title}
+              </h3>
+              <p className={styles.caseModalSummary}>{selectedWork.summary}</p>
+              <p className={styles.caseModalDetails}>{selectedWork.details}</p>
+
+              <div className={styles.caseModalMetrics}>
+                {selectedWork.metrics.map((metric) => (
+                  <div key={metric.label} className={styles.caseModalMetricCard}>
+                    <div className={styles.caseModalMetricValue}>{metric.value}</div>
+                    <div className={styles.caseModalMetricLabel}>{metric.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className={styles.caseModalDeliverables}>
+                {selectedWork.deliverables.map((item) => (
+                  <span key={item} className={styles.caseModalTag}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+
+              <div className={styles.caseModalFooter}>
+                <CTAButton
+                  variant="primary"
+                  onClick={() => setSelectedWork(null)}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
