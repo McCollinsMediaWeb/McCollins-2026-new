@@ -40,7 +40,7 @@ export default function CTAButton({
           }
         ).lenis;
 
-        if (lenis) {
+        if (typeof lenis?.scrollTo === "function") {
           lenis.scrollTo(target, { offset: -100, duration: 1.1 });
         } else {
           target.scrollIntoView({ behavior: "smooth", block: "start" });

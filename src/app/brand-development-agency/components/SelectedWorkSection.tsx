@@ -147,13 +147,13 @@ export default function SelectedWorkSection() {
     const prevBodyOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const lenis = (
-      window as unknown as { lenis?: { stop: () => void; start: () => void } }
+      window as unknown as { lenis?: { stop?: () => void; start?: () => void } }
     ).lenis;
-    lenis?.stop();
+    if (typeof lenis?.stop === "function") lenis.stop();
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = prevBodyOverflow;
-      lenis?.start();
+      if (typeof lenis?.start === "function") lenis.start();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [selectedWork]);
@@ -181,16 +181,16 @@ export default function SelectedWorkSection() {
   const handleModalCta = () => {
     const lenis = (
       window as unknown as {
-        lenis?: { start: () => void; scrollTo: (el: HTMLElement, opts?: object) => void };
+        lenis?: { start?: () => void; scrollTo?: (el: HTMLElement, opts?: object) => void };
       }
     ).lenis;
     document.body.style.overflow = "";
-    lenis?.start();
+    if (typeof lenis?.start === "function") lenis.start();
     setSelectedWork(null);
     requestAnimationFrame(() => {
       const target = document.getElementById("contact-form");
       if (target) {
-        if (lenis) {
+        if (typeof lenis?.scrollTo === "function") {
           lenis.scrollTo(target, { offset: -100, duration: 1.1 });
         } else {
           target.scrollIntoView({ behavior: "smooth", block: "start" });
