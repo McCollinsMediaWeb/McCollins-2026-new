@@ -142,11 +142,19 @@ export default function SelectedWorkSection() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelectedWork(null);
     };
-    const prevOverflow = document.body.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+    const lenis = (
+      window as unknown as { lenis?: { stop: () => void; start: () => void } }
+    ).lenis;
+    lenis?.stop();
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      lenis?.start();
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [selectedWork]);
@@ -326,6 +334,7 @@ export default function SelectedWorkSection() {
       {selectedWork && (
         <div
           className={styles.caseModalBackdrop}
+          data-lenis-prevent
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-modal-title"
@@ -333,19 +342,9 @@ export default function SelectedWorkSection() {
         >
           <div
             className={styles.caseModalContent}
+            data-lenis-prevent
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              className={styles.caseModalClose}
-              onClick={() => setSelectedWork(null)}
-              aria-label="Close case study"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
-
             <div className={styles.caseModalHero}>
               <Image
                 src={selectedWork.image}
@@ -354,6 +353,16 @@ export default function SelectedWorkSection() {
                 sizes="(max-width: 768px) 95vw, 760px"
                 className={styles.caseModalImage}
               />
+              <button
+                type="button"
+                className={styles.caseModalClose}
+                onClick={() => setSelectedWork(null)}
+                aria-label="Close case study"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                  <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
             </div>
 
             <div className={styles.caseModalBody}>

@@ -253,10 +253,14 @@ export default function Footer() {
         <p>Dubai Media City, Dubai</p>
       </div>
       <div className={styles.legal}>
-        <p>{isLandingNoLinks ? <span>Privacy Policy</span> : <Link href="/privacy-policy">Privacy Policy</Link>}</p>
-        <p>{isLandingNoLinks ? <span>Cookies Policy</span> : <Link href="/cookies-policy">Cookies Policy</Link>}</p>
-        <p>{isLandingNoLinks ? <span>Terms of Use</span> : <Link href="/terms-conditions">Terms of Use</Link>}</p>
-        <p>© 2013–2026</p>
+        {!isLandingNoLinks && (
+          <>
+            <p><Link href="/privacy-policy">Privacy Policy</Link></p>
+            <p><Link href="/cookies-policy">Cookies Policy</Link></p>
+            <p><Link href="/terms-conditions">Terms of Use</Link></p>
+          </>
+        )}
+        <p>© 2013–2026 McCollins Media</p>
       </div>
     </div>
   );
@@ -270,10 +274,6 @@ export default function Footer() {
             <div className={`${styles.landingDesktopGrid} footer-reveal`}>
               {middleLeftContent}
               <div className={styles.landingRightCol}>
-                <div className={styles.linksGrid}>
-                  {navLinksList}
-                  {socialLinksList}
-                </div>
                 {middleRightContent}
               </div>
             </div>
@@ -284,10 +284,12 @@ export default function Footer() {
                   <span className={styles.sansText}>Precision from the</span>{" "}
                   <span className={styles.italicText}>first click.</span>
                 </p>
-                <div className={styles.linksGrid}>
-                  {navLinksList}
-                  {socialLinksList}
-                </div>
+                {!isLandingNoLinks && (
+                  <div className={styles.linksGrid}>
+                    {navLinksList}
+                    {socialLinksList}
+                  </div>
+                )}
               </div>
 
               <div className={`${styles.middleSection} footer-reveal`}>
@@ -301,35 +303,27 @@ export default function Footer() {
         {/* Mobile Footer (shown only on mobile) */}
         <div className={`${styles.mobileFooter} footer-reveal`}>
           <div className={styles.mobileGrid}>
-            {/* Left Column: Navigation Links */}
-            <div className={styles.mobileNavLinks}>
-              {navItems.map((item) =>
-                isLandingNoLinks ? (
-                  <span key={item.label}>{item.label}</span>
-                ) : (
+            {!isLandingNoLinks && (
+              <div className={styles.mobileNavLinks}>
+                {navItems.map((item) => (
                   <Link key={item.label} href={item.href}>{item.label}</Link>
-                )
-              )}
-              {!isLanding && (
-                isLandingNoLinks ? <span>Contact</span> : <Link href="/contact">Contact</Link>
-              )}
-            </div>
+                ))}
+                {!isLanding && <Link href="/contact">Contact</Link>}
+              </div>
+            )}
 
             {/* Right Column: Details & Socials */}
             <div className={styles.mobileDetailsCol}>
-              {/* Social Links */}
-              <div className={styles.mobileSocials}>
-                {socialItems.map((item) =>
-                  isLandingNoLinks ? (
-                    <span key={item.label}>{item.label}</span>
-                  ) : (
+              {!isLandingNoLinks && (
+                <div className={styles.mobileSocials}>
+                  {socialItems.map((item) => (
                     <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">
                       {item.label}
                       {socialArrowSvg}
                     </a>
-                  )
-                )}
-              </div>
+                  ))}
+                </div>
+              )}
 
               {/* Contact */}
               <div className={styles.mobileNewBusiness}>
