@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import Link from "next/link";
 import styles from "./Footer.module.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import RecaptchaCheckbox, { getRecaptchaResponse } from "@/components/RecaptchaCheckbox";
+import { LANDING_URLS, isAnyLandingPath } from "@/config/landing-routes";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -136,29 +138,62 @@ export default function Footer() {
 
   if (pathname === "/mccollins-brazil-proposal" || pathname.startsWith("/admin")) return null;
 
-  const isLanding = pathname === "/brand-development-dubai-and-abudhabi";
+  const isLanding = pathname === LANDING_URLS.brandDevelopment;
+  const isLandingNoLinks = isAnyLandingPath(pathname);
+
+  const navItems = [
+    { label: "Home", href: "/" },
+    { label: "Work", href: "/works" },
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "Expertise", href: "/industry" },
+    { label: "Blog", href: "/blog" },
+  ];
+
+  const socialItems = [
+    { label: "Instagram", href: "https://www.instagram.com/mccollinsmedia/?hl=en" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/company/mccollins-media/" },
+    { label: "Facebook", href: "https://www.facebook.com/mccollinsmedia/" },
+    { label: "Tiktok", href: "https://www.tiktok.com/mccollinsmedia" },
+    { label: "X", href: "https://www.x.com/@mccollinsmedia" },
+  ];
+
+  const socialArrowSvg = (
+    <svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginLeft: "6px", display: "inline-block", verticalAlign: "middle", transition: "transform 0.2s ease" }}>
+      <line x1="7" y1="17" x2="17" y2="7"></line>
+      <polyline points="7 7 17 7 17 17"></polyline>
+    </svg>
+  );
 
   const navLinksList = (
     <ul className={styles.linksList}>
-      <li><span>Home</span></li>
-      <li><span>Work</span></li>
-      <li><span>About</span></li>
-      <li><span>Services</span></li>
-      <li><span>Expertise</span></li>
-      <li><span>Blog</span></li>
+      {navItems.map((item) => (
+        <li key={item.label}>
+          {isLandingNoLinks ? <span>{item.label}</span> : <Link href={item.href}>{item.label}</Link>}
+        </li>
+      ))}
       {!isLanding && (
-        <li><span>Contact</span></li>
+        <li>
+          {isLandingNoLinks ? <span>Contact</span> : <Link href="/contact">Contact</Link>}
+        </li>
       )}
     </ul>
   );
 
   const socialLinksList = (
     <ul className={styles.linksList}>
-      <li><span>Instagram</span></li>
-      <li><span>LinkedIn</span></li>
-      <li><span>Facebook</span></li>
-      <li><span>Tiktok</span></li>
-      <li><span>X</span></li>
+      {socialItems.map((item) => (
+        <li key={item.label}>
+          {isLandingNoLinks ? (
+            <span>{item.label}</span>
+          ) : (
+            <a href={item.href} target="_blank" rel="noopener noreferrer">
+              {item.label}
+              {socialArrowSvg}
+            </a>
+          )}
+        </li>
+      ))}
     </ul>
   );
 
@@ -166,8 +201,20 @@ export default function Footer() {
     <div className={styles.middleLeft}>
       <div className={styles.contactInfo}>
         <p>Get in Touch:</p>
-        <p><span>info@mccollinsmedia.com</span></p>
-        <p><span>+971 55 956 4135</span></p>
+        <p>
+          {isLandingNoLinks ? (
+            <span>info@mccollinsmedia.com</span>
+          ) : (
+            <a href="mailto:info@mccollinsmedia.com">info@mccollinsmedia.com</a>
+          )}
+        </p>
+        <p>
+          {isLandingNoLinks ? (
+            <span>+971 55 956 4135</span>
+          ) : (
+            <a href="tel:+971559564135">+971 55 956 4135</a>
+          )}
+        </p>
       </div>
       <div className={styles.newsletter}>
         <p>Sign up for our newsletter</p>
@@ -206,9 +253,9 @@ export default function Footer() {
         <p>Dubai Media City, Dubai</p>
       </div>
       <div className={styles.legal}>
-        <p><span>Privacy Policy</span></p>
-        <p><span>Cookies Policy</span></p>
-        <p><span>Terms of Use</span></p>
+        <p>{isLandingNoLinks ? <span>Privacy Policy</span> : <Link href="/privacy-policy">Privacy Policy</Link>}</p>
+        <p>{isLandingNoLinks ? <span>Cookies Policy</span> : <Link href="/cookies-policy">Cookies Policy</Link>}</p>
+        <p>{isLandingNoLinks ? <span>Terms of Use</span> : <Link href="/terms-conditions">Terms of Use</Link>}</p>
         <p>© 2013–2026</p>
       </div>
     </div>
@@ -256,31 +303,48 @@ export default function Footer() {
           <div className={styles.mobileGrid}>
             {/* Left Column: Navigation Links */}
             <div className={styles.mobileNavLinks}>
-              <span>Home</span>
-              <span>Work</span>
-              <span>About</span>
-              <span>Services</span>
-              <span>Expertise</span>
-              <span>Blog</span>
-              {!isLanding && <span>Contact</span>}
+              {navItems.map((item) =>
+                isLandingNoLinks ? (
+                  <span key={item.label}>{item.label}</span>
+                ) : (
+                  <Link key={item.label} href={item.href}>{item.label}</Link>
+                )
+              )}
+              {!isLanding && (
+                isLandingNoLinks ? <span>Contact</span> : <Link href="/contact">Contact</Link>
+              )}
             </div>
 
             {/* Right Column: Details & Socials */}
             <div className={styles.mobileDetailsCol}>
               {/* Social Links */}
               <div className={styles.mobileSocials}>
-                <span>Instagram</span>
-                <span>LinkedIn</span>
-                <span>Facebook</span>
-                <span>Tiktok</span>
-                <span>X</span>
+                {socialItems.map((item) =>
+                  isLandingNoLinks ? (
+                    <span key={item.label}>{item.label}</span>
+                  ) : (
+                    <a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">
+                      {item.label}
+                      {socialArrowSvg}
+                    </a>
+                  )
+                )}
               </div>
 
               {/* Contact */}
               <div className={styles.mobileNewBusiness}>
                 <span>Get in Touch:</span>
-                <span>info@mccollinsmedia.com</span>
-                <span>+971 55 956 4135</span>
+                {isLandingNoLinks ? (
+                  <>
+                    <span>info@mccollinsmedia.com</span>
+                    <span>+971 55 956 4135</span>
+                  </>
+                ) : (
+                  <>
+                    <a href="mailto:info@mccollinsmedia.com">info@mccollinsmedia.com</a>
+                    <a href="tel:+971559564135">+971 55 956 4135</a>
+                  </>
+                )}
               </div>
 
               {/* Address & Copyright */}

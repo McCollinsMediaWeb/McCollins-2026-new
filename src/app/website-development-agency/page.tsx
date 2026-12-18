@@ -109,7 +109,7 @@ export const metadata: Metadata = {
   description:
     "McCollins Media is a website development company Dubai enterprises choose for custom web development Dubai, fast Next.js platforms, and e-commerce across the UAE.",
   alternates: {
-    canonical: "https://mccollinsmedia.com/web-development-agency",
+    canonical: "https://mccollinsmedia.com/website-development-agency",
   },
   robots: {
     index: true,

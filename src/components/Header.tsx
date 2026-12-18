@@ -5,6 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import NavigationMenu from "./NavigationMenu";
 import CTAButton from "./CTAButton";
+import {
+  LANDING_URLS,
+  isBrandLandingPath,
+  isCodeLandingPath,
+} from "../config/landing-routes";
 
 export default function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -26,13 +31,8 @@ export default function Header() {
     setIsMobileMenuOpen((prev) => !prev);
   };
 
-  const isLandingPage =
-    pathname === "/brand-development-dubai-and-abudhabi" ||
-    pathname === "/brand-development-dubai-and-abudhabi-book-now";
-  const isCodeHtmlLanding =
-    pathname === "/web-development-agency" ||
-    pathname === "/social-media-agency" ||
-    pathname === "/social-media-agency-dubai";
+  const isLandingPage = isBrandLandingPath(pathname);
+  const isCodeHtmlLanding = isCodeLandingPath(pathname);
 
   if (isCodeHtmlLanding) {
     return (
@@ -65,7 +65,7 @@ export default function Header() {
     <header className={`site-header ${isScrolled ? "scrolled" : ""} ${isLightMode ? "light-theme" : ""} ${pathname === "/about" ? "about-theme" : ""} ${pathname.startsWith("/services") ? "services-theme" : ""} ${pathname === "/industry" ? "industry-theme" : ""} ${isLandingPage ? "landing-theme" : ""}`}>
       <div className="header-container">
         {/* Left: SVG Logo */}
-        <Link href={`${isLandingPage ? "/brand-development-dubai-and-abudhabi" : "/"}`} className="logo-link" aria-label="McCollins Home">
+        <Link href={`${isLandingPage ? LANDING_URLS.brandDevelopment : "/"}`} className="logo-link" aria-label="McCollins Home">
           <svg
             width="112"
             height="17"

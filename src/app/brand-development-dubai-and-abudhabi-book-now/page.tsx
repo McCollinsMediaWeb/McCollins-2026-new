@@ -1,14 +1,14 @@
 import React from "react";
-import styles from "../brand-development-dubai-and-abudhabi/page.module.css";
+import styles from "../brand-development-agency/page.module.css";
 
-import HeroSection from "../brand-development-dubai-and-abudhabi/components/HeroSection";
-import BrandsSection from "../brand-development-dubai-and-abudhabi/components/BrandsSection";
-import WhatIsIncludedSection from "../brand-development-dubai-and-abudhabi/components/WhatIsIncludedSection";
-import FiveStepSection from "../brand-development-dubai-and-abudhabi/components/FiveStepSection";
-import McCollinsEdgeSection from "../brand-development-dubai-and-abudhabi/components/McCollinsEdgeSection";
-import SelectedWorkSection from "../brand-development-dubai-and-abudhabi/components/SelectedWorkSection";
-import FaqSection from "../brand-development-dubai-and-abudhabi/components/FaqSection";
-import PrecisionCtaSection from "../brand-development-dubai-and-abudhabi/components/PrecisionCtaSection";
+import HeroSection from "../brand-development-agency/components/HeroSection";
+import BrandsSection from "../brand-development-agency/components/BrandsSection";
+import WhatIsIncludedSection from "../brand-development-agency/components/WhatIsIncludedSection";
+import FiveStepSection from "../brand-development-agency/components/FiveStepSection";
+import McCollinsEdgeSection from "../brand-development-agency/components/McCollinsEdgeSection";
+import SelectedWorkSection from "../brand-development-agency/components/SelectedWorkSection";
+import FaqSection from "../brand-development-agency/components/FaqSection";
+import PrecisionCtaSection from "../brand-development-agency/components/PrecisionCtaSection";
 import { SectionCtaBand } from "../../components/CTAButton";
 import {
   ServiceShowcaseSection,
@@ -17,7 +17,7 @@ import {
 import {
   BRAND_SERVICES,
   BRAND_ABU_DHABI_HIGHLIGHTS,
-} from "../brand-development-dubai-and-abudhabi/seo-data";
+} from "../brand-development-agency/seo-data";
 
 const BOOKING_URL = "https://calendar.app.google/fDDFuq6of1BqucZf6";
 

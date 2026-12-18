@@ -24,7 +24,7 @@ export const metadata = {
   description:
     "McCollins Media is a brand development agency Dubai businesses choose for brand identity design Dubai, positioning strategy, and bilingual visual systems.",
   alternates: {
-    canonical: "https://mccollinsmedia.com/brand-development-dubai-and-abudhabi",
+    canonical: "https://mccollinsmedia.com/brand-development-agency",
   },
   robots: {
     index: true,

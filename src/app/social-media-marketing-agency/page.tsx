@@ -106,7 +106,7 @@ export const metadata: Metadata = {
   description:
     "McCollins Media is a results-driven social media marketing agency Dubai brands trust for social media management Dubai, short-form reels, and paid social across the UAE.",
   alternates: {
-    canonical: "https://mccollinsmedia.com/social-media-agency",
+    canonical: "https://mccollinsmedia.com/social-media-marketing-agency",
   },
   robots: {
     index: true,
