@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import styles from "../page.module.css";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import CTAButton from "../../../components/CTAButton";
+import { CTA_CONFIG } from "../../../components/CTAButton";
+import ctaStyles from "../../../components/CTAButton.module.css";
 
 interface CaseStudyItem {
   title: string;
@@ -176,6 +178,27 @@ export default function SelectedWorkSection() {
     }
   };
 
+  const handleModalCta = () => {
+    const lenis = (
+      window as unknown as {
+        lenis?: { start: () => void; scrollTo: (el: HTMLElement, opts?: object) => void };
+      }
+    ).lenis;
+    document.body.style.overflow = "";
+    lenis?.start();
+    setSelectedWork(null);
+    requestAnimationFrame(() => {
+      const target = document.getElementById("contact-form");
+      if (target) {
+        if (lenis) {
+          lenis.scrollTo(target, { offset: -100, duration: 1.1 });
+        } else {
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    });
+  };
+
   useGSAP(() => {
     gsap.from(".work-card-anim", {
       scrollTrigger: {
@@ -327,82 +350,91 @@ export default function SelectedWorkSection() {
         </div>
       </div>
 
-      {/* Case Study Pop-Up Modal */}
-      {selectedWork && (
-        <div
-          className={styles.caseModalBackdrop}
-          data-lenis-prevent
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="case-study-modal-title"
-          onClick={() => setSelectedWork(null)}
-        >
+      {/* Case Study Pop-Up Modal (portaled to body outside GSAP container) */}
+      {selectedWork &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className={styles.caseModalContent}
+            className={styles.caseModalBackdrop}
             data-lenis-prevent
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-study-modal-title"
+            onClick={() => setSelectedWork(null)}
           >
-            <div className={styles.caseModalHero}>
-              <Image
-                src={selectedWork.image}
-                alt={`${selectedWork.title} — ${selectedWork.subtitle}`}
-                fill
-                sizes="(max-width: 768px) 95vw, 760px"
-                className={styles.caseModalImage}
-              />
-              <button
-                type="button"
-                className={styles.caseModalClose}
-                onClick={() => setSelectedWork(null)}
-                aria-label="Close case study"
-              >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
-                  <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-            </div>
-
-            <div className={styles.caseModalBody}>
-              <span className={styles.caseModalKicker}>{selectedWork.subtitle}</span>
-              <h3 id="case-study-modal-title" className={styles.caseModalTitle}>
-                {selectedWork.title}
-              </h3>
-              <p className={styles.caseModalSummary}>{selectedWork.summary}</p>
-              <p className={styles.caseModalDetails}>{selectedWork.details}</p>
-
-              <div className={styles.caseModalMetrics}>
-                {selectedWork.metrics.map((metric) => (
-                  <div key={metric.label} className={styles.caseModalMetricCard}>
-                    <div className={styles.caseModalMetricValue}>{metric.value}</div>
-                    <div className={styles.caseModalMetricLabel}>{metric.label}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className={styles.caseModalDeliverables}>
-                {selectedWork.deliverables.map((item) => (
-                  <span key={item} className={styles.caseModalTag}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-
-              <div className={styles.caseModalFooter}>
-                <CTAButton
-                  variant="primary"
-                  onClick={() => {
-                    const lenis = (
-                      window as unknown as { lenis?: { start: () => void } }
-                    ).lenis;
-                    lenis?.start();
-                    setSelectedWork(null);
-                  }}
+            <div
+              className={styles.caseModalContent}
+              data-lenis-prevent
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={styles.caseModalHero}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={selectedWork.image}
+                  alt={`${selectedWork.title} — ${selectedWork.subtitle}`}
+                  className={styles.caseModalImage}
                 />
+                <button
+                  type="button"
+                  className={styles.caseModalClose}
+                  onClick={() => setSelectedWork(null)}
+                  aria-label="Close case study"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                    <path d="M18 6L6 18M6 6l12 12" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </div>
+
+              <div className={styles.caseModalBody}>
+                <span className={styles.caseModalKicker}>{selectedWork.subtitle}</span>
+                <h3 id="case-study-modal-title" className={styles.caseModalTitle}>
+                  {selectedWork.title}
+                </h3>
+                <p className={styles.caseModalSummary}>{selectedWork.summary}</p>
+                <p className={styles.caseModalDetails}>{selectedWork.details}</p>
+
+                <div className={styles.caseModalMetrics}>
+                  {selectedWork.metrics.map((metric) => (
+                    <div key={metric.label} className={styles.caseModalMetricCard}>
+                      <div className={styles.caseModalMetricValue}>{metric.value}</div>
+                      <div className={styles.caseModalMetricLabel}>{metric.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className={styles.caseModalDeliverables}>
+                  {selectedWork.deliverables.map((item) => (
+                    <span key={item} className={styles.caseModalTag}>
+                      {item}
+                    </span>
+                  ))}
+                </div>
+
+                <div className={styles.caseModalFooter}>
+                  <button
+                    type="button"
+                    onClick={handleModalCta}
+                    className={`${ctaStyles.ctaButton} ${ctaStyles.primary}`}
+                  >
+                    <span>{CTA_CONFIG.defaultText}</span>
+                    <svg
+                      className={ctaStyles.arrowIcon}
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M14 5l7 7m0 0l-7 7m7-7H3" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }
